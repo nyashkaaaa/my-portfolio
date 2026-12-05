@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Diana Dzhadrinova</title>
-  <meta name="description" content="How to contact Diana Dzhadrinova: email, GitHub, LinkedIn and CV download.">
+  <meta name="description" content="How to contact Diana Dzhadrinova: email, LinkedIn and GitHub.">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffddbd">
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#5a3d33">
+  <link rel="icon" href="assets/img/deco/heart.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
@@ -20,31 +21,31 @@
     <div class="container">
 
       <header class="page-head">
-        <h1 data-i18n="contact.title">Contact</h1>
-        <p class="page-head__lead" data-i18n="contact.lead">The quickest way to reach me is email. I usually answer within a few days.</p>
+        <h1 data-i18n="contact.title">Let's talk!</h1>
+        <p class="page-head__lead" data-i18n="contact.lead">Feel free to text me about projects, teamwork, 3D or just to say hi. I am always happy to meet new people and I will answer as soon as I can.</p>
       </header>
 
       <section class="section" aria-labelledby="links-title">
-        <h2 id="links-title" data-i18n="contact.linksTitle">Contact links</h2>
+        <h2 id="links-title" data-i18n="contact.linksTitle">Where to find me</h2>
         <ul class="contact-list">
           <li>
             <span class="contact-list__label" data-i18n="contact.email">Email</span>
             <a href="contact.html" data-site-link="email" data-site-text>CHANGE-ME@example.com</a>
+            <button type="button" class="btn btn--small" data-copy-email data-i18n="contact.copy">Copy</button>
+          </li>
+          <li>
+            <span class="contact-list__label" data-i18n="contact.linkedin">LinkedIn</span>
+            <a href="contact.html" data-site-link="linkedin" data-site-text target="_blank" rel="noopener">linkedin.com</a>
+            <span></span>
           </li>
           <li>
             <span class="contact-list__label" data-i18n="contact.github">GitHub</span>
             <a href="https://github.com/nyashkaaaa" data-site-link="github" data-site-text target="_blank" rel="noopener">github.com/nyashkaaaa</a>
-          </li>
-          <li>
-            <span class="contact-list__label" data-i18n="contact.linkedin">LinkedIn</span>
-            <a href="contact.html" data-site-link="linkedin" data-site-text target="_blank" rel="noopener">linkedin.com/in/CHANGE-ME</a>
-          </li>
-          <li>
-            <span class="contact-list__label" data-i18n="contact.cv">CV</span>
-            <a href="assets/cv/Diana-Dzhadrinova-CV.pdf" data-site-link="cv" download data-i18n="contact.cvLink">Download my CV (PDF)</a>
+            <span></span>
           </li>
         </ul>
-        <p class="section__intro note" data-i18n="contact.note">I do not publish a phone number or a home address. Links to GitHub and LinkedIn open in a new tab.</p>
+        <p class="copy-status" role="status" data-copy-status></p>
+        <p class="note" data-i18n="contact.note">I do not publish a phone number or a home address. LinkedIn and GitHub open in a new tab.</p>
       </section>
 
     </div>

@@ -6,8 +6,9 @@
   <title>Diana Dzhadrinova | About me</title>
   <meta name="description" content="Diana Dzhadrinova, Information Systems student at KBTU in Almaty: about me, studies, projects, 3D works and hobbies.">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffddbd">
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#5a3d33">
+  <link rel="icon" href="assets/img/deco/heart.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
@@ -21,38 +22,78 @@
 
       <section class="hero" aria-labelledby="intro-title">
         <div class="hero__text">
+          <p class="hero__hello" data-i18n="home.hello">Hi, I am</p>
           <h1 class="hero__name" id="intro-title">
             <span data-i18n="home.nameFirst">Diana</span>
             <span data-i18n="home.nameLast">Dzhadrinova</span>
           </h1>
-          <p class="hero__intro" data-i18n="home.intro">I am a third-year Information Systems student at Kazakh-British Technical University in Almaty. I like turning ideas into clear requirements and simple, useful websites, and in my free time I build 3D scenes. Here you can see my studies, projects, 3D works and hobbies.</p>
+          <p class="hero__tagline" data-i18n="home.tagline">IS student · 3D modeller · cellist</p>
+          <p class="hero__intro" data-i18n="home.intro">I am a third-year Information Systems student at Kazakh-British Technical University in Almaty. Here you can see what I study, my projects, my 3D scenes and what I love doing outside university.</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="assets/cv/Diana-Dzhadrinova-CV.pdf" data-site-link="cv" download data-i18n="common.downloadCv">Download CV</a>
-            <a class="link-strong" href="contact.html" data-i18n="home.contactMe">Contact me</a>
+            <a class="btn btn--choc" href="projects.html" data-i18n="home.seeProjects">See my projects</a>
+            <a class="btn btn--pink" href="contact.html" data-i18n="home.contactMe">Write to me</a>
           </div>
         </div>
-        <figure class="hero__photo">
-          <img src="assets/img/me.webp" width="760" height="760" fetchpriority="high" decoding="async"
-               alt="Diana Dzhadrinova, portrait photo" data-i18n-attr="alt:home.photoAlt">
-        </figure>
+
+        <!-- Flip card: portrait on the front, profile card on the back -->
+        <div class="flip" data-flip>
+          <div class="flip__inner">
+            <div class="flip__face flip__front" data-flip-front>
+              <figure class="lace-frame">
+                <img class="cutout" src="assets/img/portrait.webp" width="800" height="1000" fetchpriority="high" decoding="async"
+                     alt="Diana Dzhadrinova, portrait photo" data-i18n-attr="alt:home.photoAlt">
+              </figure>
+            </div>
+            <div class="flip__face flip__back" data-flip-back aria-hidden="true">
+              <div class="profile-card">
+                <h2 data-i18n="home.profileTitle">Me in short</h2>
+                <dl>
+                  <dt data-i18n="home.profileNick">Nickname</dt>
+                  <dd>Dyanne</dd>
+                  <dt data-i18n="home.profileStudy">Study</dt>
+                  <dd data-i18n="home.profileStudyValue">Information Systems, KBTU, 3rd year</dd>
+                  <dt data-i18n="home.profileLangs">Languages</dt>
+                  <dd data-i18n="home.profileLangsValue">English, Russian; learning Kazakh and French</dd>
+                  <dt data-i18n="home.profileHobbies">Hobbies</dt>
+                  <dd data-i18n="home.profileHobbiesValue">Gym, cello, 3D modelling</dd>
+                  <dt data-i18n="home.profileLikes">I like</dt>
+                  <dd data-i18n="home.profileLikesValue">Manga, manhwa, anime, k-pop, video games</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn--small flip__btn" data-flip-toggle aria-pressed="false" data-i18n="home.flip">Flip the card</button>
+        </div>
       </section>
 
-      <section class="section" aria-labelledby="about-title">
+      <section class="section" id="about" aria-labelledby="about-title">
         <h2 id="about-title" data-i18n="home.aboutTitle">About me</h2>
         <div class="columns-2">
-          <p data-i18n="home.about1">At university I learn how information systems support a business, from analysis and requirements to databases and web development. In team projects I usually take the analysis part: I find out what the system has to do and write it down as clear requirements and functions.</p>
-          <p data-i18n="home.about2">Outside of study I go to the gym, play the cello and model 3D interiors. I speak English and Russian and I am learning Kazakh and French, so this site is available in all four languages.</p>
+          <div class="panel">
+            <p data-i18n="home.about1">I study Information Systems at KBTU: how companies use data and technology, how to analyse and describe a system before it is built, and how to build it with databases, code and the web.</p>
+            <p data-i18n="home.about2">Outside university I go to the gym, play the cello and model 3D interiors in 3ds Max. I speak English and Russian and I am learning Kazakh and French, so this site is in all four languages.</p>
+          </div>
+          <figure class="polaroid polaroid--right">
+            <button type="button" class="polaroid__open" data-lightbox data-i18n-attr="aria-label:common.enlarge">
+              <img src="assets/img/autumn.webp" width="800" height="1000" loading="lazy" decoding="async"
+                   alt="Diana in an autumn park" data-i18n-attr="alt:home.autumnAlt">
+            </button>
+            <figcaption>
+              <span data-i18n="home.autumnCaption">Autumn evening</span>
+              <span class="polaroid__credit" data-i18n="common.photoMariya">Photo: Mariya Mamedova</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       <section class="section" aria-labelledby="sections-title">
-        <h2 id="sections-title" data-i18n="home.sectionsTitle">Sections</h2>
+        <h2 id="sections-title" data-i18n="home.sectionsTitle">Look around</h2>
         <ol class="page-rows">
           <li>
             <a class="page-row" href="study.html">
               <span class="page-row__num" aria-hidden="true">01</span>
               <span class="page-row__title" data-i18n="nav.study">Study</span>
-              <span class="page-row__text" data-i18n="home.rowStudy">Education at KBTU, completed subjects and future plans.</span>
+              <span class="page-row__text" data-i18n="home.rowStudy">KBTU, my programme, GPA and the subjects I have completed.</span>
               <span class="page-row__open" aria-hidden="true" data-i18n="home.open">Open</span>
             </a>
           </li>
@@ -60,7 +101,7 @@
             <a class="page-row" href="projects.html">
               <span class="page-row__num" aria-hidden="true">02</span>
               <span class="page-row__title" data-i18n="nav.projects">IS Portfolio</span>
-              <span class="page-row__text" data-i18n="home.rowProjects">University and personal projects, with my role in each one.</span>
+              <span class="page-row__text" data-i18n="home.rowProjects">University projects with links to their code on GitHub.</span>
               <span class="page-row__open" aria-hidden="true" data-i18n="home.open">Open</span>
             </a>
           </li>
@@ -68,7 +109,7 @@
             <a class="page-row" href="3d.html">
               <span class="page-row__num" aria-hidden="true">03</span>
               <span class="page-row__title" data-i18n="nav.works3d">3D Portfolio</span>
-              <span class="page-row__text" data-i18n="home.rowWorks3d">Interior scenes and the Magic library animation.</span>
+              <span class="page-row__text" data-i18n="home.rowWorks3d">Interior scenes from the 3D Modelling course and the Magic library animation.</span>
               <span class="page-row__open" aria-hidden="true" data-i18n="home.open">Open</span>
             </a>
           </li>
@@ -76,7 +117,7 @@
             <a class="page-row" href="hobbies.html">
               <span class="page-row__num" aria-hidden="true">04</span>
               <span class="page-row__title" data-i18n="nav.hobbies">Hobbies</span>
-              <span class="page-row__text" data-i18n="home.rowHobbies">Gym, cello, 3D modelling and what I read, watch and play.</span>
+              <span class="page-row__text" data-i18n="home.rowHobbies">Gym, cello, 3D modelling, what I read, watch, play and listen to.</span>
               <span class="page-row__open" aria-hidden="true" data-i18n="home.open">Open</span>
             </a>
           </li>
@@ -84,11 +125,22 @@
             <a class="page-row" href="contact.html">
               <span class="page-row__num" aria-hidden="true">05</span>
               <span class="page-row__title" data-i18n="nav.contact">Contact</span>
-              <span class="page-row__text" data-i18n="home.rowContact">Email, GitHub, LinkedIn and my CV.</span>
+              <span class="page-row__text" data-i18n="home.rowContact">Email, LinkedIn and GitHub.</span>
               <span class="page-row__open" aria-hidden="true" data-i18n="home.open">Open</span>
             </a>
           </li>
         </ol>
+      </section>
+
+      <section class="section" id="quiz" aria-labelledby="quiz-title">
+        <h2 id="quiz-title" data-i18n="quiz.title">Test me!</h2>
+        <p class="section__intro" data-i18n="quiz.intro">How well do you know me after reading this page? Four quick questions.</p>
+        <div class="quiz" data-quiz>
+          <div class="quiz__band" aria-hidden="true"></div>
+          <div class="quiz__body" data-quiz-body>
+            <p class="note" data-i18n="common.loading">Loading...</p>
+          </div>
+        </div>
       </section>
 
     </div>
@@ -98,15 +150,17 @@
 
   <!-- Welcome screen (FR-01): shown by js/welcome.js on the first visit only. -->
   <div class="welcome" data-welcome role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
-    <h2 class="visually-hidden" id="welcome-title" data-i18n="welcome.title">Choose a language</h2>
-    <p class="welcome__greeting" aria-hidden="true" data-welcome-word><span class="welcome__word" lang="en" data-i18n="welcome.hello.en">Hello</span></p>
-    <p class="welcome__all" aria-hidden="true" data-i18n="welcome.all">Hello · Сәлем · Привет · Bonjour</p>
-    <ul class="welcome__choices">
-      <li><button type="button" class="btn welcome__btn" data-welcome-lang="kk" lang="kk" data-i18n="lang.kk.native">Қазақша</button></li>
-      <li><button type="button" class="btn welcome__btn" data-welcome-lang="ru" lang="ru" data-i18n="lang.ru.native">Русский</button></li>
-      <li><button type="button" class="btn welcome__btn" data-welcome-lang="en" lang="en" data-i18n="lang.en.native">English</button></li>
-      <li><button type="button" class="btn welcome__btn" data-welcome-lang="fr" lang="fr" data-i18n="lang.fr.native">Français</button></li>
-    </ul>
+    <div class="welcome__card">
+      <h2 class="visually-hidden" id="welcome-title" data-i18n="welcome.title">Choose a language</h2>
+      <p class="welcome__greeting" aria-hidden="true" data-welcome-word><span class="welcome__word" lang="en" data-i18n="welcome.hello.en">Hello</span></p>
+      <p class="welcome__all" aria-hidden="true" data-i18n="welcome.all">Hello · Сәлем · Привет · Bonjour</p>
+      <ul class="welcome__choices">
+        <li><button type="button" class="btn welcome__btn" data-welcome-lang="kk" lang="kk" data-i18n="lang.kk.native">Қазақша</button></li>
+        <li><button type="button" class="btn welcome__btn" data-welcome-lang="ru" lang="ru" data-i18n="lang.ru.native">Русский</button></li>
+        <li><button type="button" class="btn welcome__btn" data-welcome-lang="en" lang="en" data-i18n="lang.en.native">English</button></li>
+        <li><button type="button" class="btn welcome__btn" data-welcome-lang="fr" lang="fr" data-i18n="lang.fr.native">Français</button></li>
+      </ul>
+    </div>
   </div>
 </body>
 </html>

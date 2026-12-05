@@ -5,6 +5,7 @@
 
 import { ContentStore, localize, showNote } from './content.js';
 import { apply, t } from './i18n.js';
+import { openLightbox } from './ui.js';
 
 const SWIPE_MIN = 50;
 
@@ -45,24 +46,33 @@ export class Gallery {
     if (labelKey) attrs.push(`aria-label:${labelKey}`);
     this.box.dataset.i18nAttr = attrs.join(';');
 
+    // Picture, then a control bar under it: Back | 2 / 6 | Next | Full size
+    this.frame = el('div', 'gallery__frame');
     this.stage = el('figure', 'gallery__stage');
-    this.counter = el('p', 'gallery__counter', { 'aria-live': 'polite', 'aria-atomic': 'true' });
 
+    const bar = el('div', 'gallery__bar');
     this.prevButton = el('button', 'gallery__nav gallery__nav--prev', { type: 'button' });
     this.prevButton.dataset.i18nAttr = 'aria-label:gallery.prev';
-    this.prevButton.append(el('span', '', { 'aria-hidden': 'true' }));
-    this.prevButton.firstChild.textContent = '<';
+    const prevText = el('span');
+    prevText.dataset.i18n = 'gallery.prevShort';
+    this.prevButton.append(prevText);
+
+    this.counter = el('p', 'gallery__counter', { 'aria-live': 'polite', 'aria-atomic': 'true' });
 
     this.nextButton = el('button', 'gallery__nav gallery__nav--next', { type: 'button' });
     this.nextButton.dataset.i18nAttr = 'aria-label:gallery.next';
-    this.nextButton.append(el('span', '', { 'aria-hidden': 'true' }));
-    this.nextButton.firstChild.textContent = '>';
+    const nextText = el('span');
+    nextText.dataset.i18n = 'gallery.nextShort';
+    this.nextButton.append(nextText);
 
-    this.stage.append(this.counter, this.prevButton, this.nextButton);
+    this.zoomButton = el('button', 'gallery__zoom', { type: 'button' });
+    this.zoomButton.dataset.i18n = 'gallery.zoom';
+
+    bar.append(this.prevButton, this.counter, this.nextButton, this.zoomButton);
+    this.frame.append(this.stage, bar);
 
     this.info = el('div', 'gallery__info');
-
-    this.box.append(this.stage, this.info);
+    this.box.append(this.frame, this.info);
 
     if (this.items.length > 1) {
       if (thumbsKey) {
@@ -83,6 +93,10 @@ export class Gallery {
   bind() {
     this.prevButton.addEventListener('click', () => this.prev());
     this.nextButton.addEventListener('click', () => this.next());
+    this.zoomButton.addEventListener('click', () => {
+      const item = this.items[this.index];
+      openLightbox(assetUrl(item.src), localize(item.alt), localize(item.title));
+    });
 
     if (this.thumbs) {
       this.thumbs.addEventListener('click', (event) => {
@@ -96,7 +110,6 @@ export class Gallery {
 
     // Swipe on touch screens; the buttons stay for people who do not swipe.
     this.stage.addEventListener('pointerdown', (event) => {
-      if (event.target.closest('button')) return;
       this.pointer = { x: event.clientX, y: event.clientY };
     });
     this.stage.addEventListener('pointerup', (event) => this.onSwipe(event));
@@ -157,13 +170,12 @@ export class Gallery {
       img.width = item.width;
       img.height = item.height;
     }
-    const old = this.stage.querySelector('.gallery__img');
-    if (old) old.replaceWith(img);
-    else this.stage.prepend(img);
+    this.stage.replaceChildren(img);
   }
 
   renderInfo(item) {
     const parts = [];
+    const wasOpen = Boolean(this.info.querySelector('details[open]'));
 
     const title = el('h3');
     title.textContent = localize(item.title);
@@ -176,30 +188,50 @@ export class Gallery {
       parts.push(p);
     }
 
+    // Description drops down under a small arrow, like the other accordions on the site.
+    const details = el('details', 'acc');
+    if (wasOpen) details.open = true;
+    const summary = el('summary');
+    const summaryTitle = el('span', 'acc__title');
+    summaryTitle.dataset.i18n = 'gallery.about';
+    summary.append(summaryTitle);
+    const body = el('div', 'acc__body');
+
     const description = localize(item.description);
     if (description) {
       const p = el('p');
       p.textContent = description;
-      parts.push(p);
+      body.append(p);
     }
 
+    const meta = el('dl', 'gallery__meta');
     if (item.software) {
-      const dl = el('dl', 'gallery__meta');
       const dt = el('dt');
       dt.dataset.i18n = 'gallery.software';
       const dd = el('dd');
       dd.textContent = item.software;
-      dl.append(dt, dd);
-      parts.push(dl);
+      meta.append(dt, dd);
     }
+    const made = localize(item.made);
+    if (made) {
+      const dt = el('dt');
+      dt.dataset.i18n = 'gallery.made';
+      const dd = el('dd');
+      dd.textContent = made;
+      meta.append(dt, dd);
+    }
+    if (meta.children.length) body.append(meta);
 
     if (item.credit) {
       const p = el('p', 'gallery__credit');
       p.textContent = t(item.credit.type === 'family' ? 'gallery.familyPhoto' : 'gallery.photoBy', {
         name: localize(item.credit.name),
       });
-      parts.push(p);
+      body.append(p);
     }
+
+    details.append(summary, body);
+    parts.push(details);
 
     this.info.replaceChildren(...parts);
   }

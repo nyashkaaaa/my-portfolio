@@ -1,175 +1,366 @@
 {
-  "_comment": "Projects on projects.html. The repository link is shown ONLY when \"public\" is true and \"repoUrl\" is an https address. Set public to true only after checking the repository is public and has no secrets. TODO: check stack and descriptions.",
+  "_comment": "Projects on projects.html. kinds: web, code, data, analysis (filter buttons). The repository link is shown ONLY when public is true and repoUrl is https. Gym booking system: add repoUrl and set public to true if the repository is public.",
   "items": [
     {
       "id": "anime-tracker",
-      "title": {
-        "kk": "AnimeTracker",
-        "ru": "AnimeTracker",
-        "en": "AnimeTracker",
-        "fr": "AnimeTracker"
-      },
-      "type": {
-        "kk": "Жеке жоба",
-        "ru": "Личный проект",
-        "en": "Personal project",
-        "fr": "Projet personnel"
-      },
-      "description": {
-        "kk": "Көрген және көргім келетін аниме тізімін жүргізуге арналған сайт.",
-        "ru": "Сайт для списка аниме, которые я посмотрела и хочу посмотреть.",
-        "en": "A website for keeping a list of anime I have watched and want to watch.",
-        "fr": "Un site pour tenir la liste des anime que j’ai vus et que je veux voir."
-      },
-      "role": {
-        "kk": "Барлығы: идея, дизайн және код",
-        "ru": "Всё: идея, дизайн и код",
-        "en": "Everything: idea, design and code",
-        "fr": "Tout : idée, design et code"
-      },
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
+      "kinds": [
+        "web",
+        "code"
       ],
-      "repoUrl": "https://github.com/nyashkaaaa/AnimeTracker",
-      "public": false
-    },
-    {
-      "id": "personal-website",
       "title": {
-        "kk": "Жеке сайт",
-        "ru": "Личный сайт",
-        "en": "Personal website",
-        "fr": "Site personnel"
+        "kk": "Anime Tracker",
+        "ru": "Anime Tracker",
+        "en": "Anime Tracker",
+        "fr": "Anime Tracker"
       },
-      "type": {
-        "kk": "Жеке жоба, TSIS #01",
-        "ru": "Личный проект, TSIS #01",
-        "en": "Personal project, TSIS #01",
-        "fr": "Projet personnel, TSIS #01"
+      "course": {
+        "kk": "Веб-әзірлеу · 2026",
+        "ru": "Веб-разработка · 2026",
+        "en": "Web Development · 2026",
+        "fr": "Développement web · 2026"
       },
       "description": {
-        "kk": "Осы сайт: төрт тілдегі алты бет, фото және 3D галерея, музыка ойнатқышы, фреймворксыз және бақылаусыз.",
-        "ru": "Этот сайт: шесть страниц на четырёх языках, фото- и 3D-галерея и музыкальный плеер, без фреймворков и отслеживания.",
-        "en": "This site: six pages in four languages, a photo and 3D gallery and a music player, without frameworks or tracking.",
-        "fr": "Ce site : six pages en quatre langues, une galerie photo et 3D et un lecteur de musique, sans framework ni suivi."
+        "kk": "Аниме қарап шығуға, өз тізіміңе қосуға, көру күйін белгілеуге, баға беруге және пікір жазуға болатын веб-қосымша. Тіркелу мен кіру JWT арқылы жасалған.",
+        "ru": "Веб-приложение, где можно смотреть каталог аниме, добавлять тайтлы в свой список, отмечать статус просмотра, ставить оценки и писать отзывы. Регистрация и вход через JWT.",
+        "en": "A web application where you can browse anime, add titles to your own list, mark what you are watching or have finished, rate anime and leave reviews. Sign-up and login use JWT.",
+        "fr": "Une application web pour parcourir des anime, les ajouter à sa liste, indiquer où on en est, les noter et laisser des avis. Inscription et connexion avec JWT."
       },
-      "role": {
-        "kk": "Талаптар, дизайн, код және жариялау",
-        "ru": "Требования, дизайн, код и публикация",
-        "en": "Requirements, design, code and deployment",
-        "fr": "Exigences, design, code et mise en ligne"
-      },
-      "stack": [
-        "HTML5",
-        "CSS",
-        "JavaScript",
-        "JSON",
-        "Apache"
-      ],
-      "repoUrl": null,
-      "public": false
-    },
-    {
-      "id": "recipe-book",
-      "title": {
-        "kk": "Рецепттер кітабы",
-        "ru": "Книга рецептов",
-        "en": "Recipe book",
-        "fr": "Livre de recettes"
-      },
-      "type": {
-        "kk": "Оқу жобасы",
-        "ru": "Учебный проект",
-        "en": "Learning project",
-        "fr": "Projet d’apprentissage"
-      },
-      "description": {
-        "kk": "Рецепттерді сақтауға арналған Angular қосымшасы. Оны компоненттерді, сигналдарды және TypeScript-ті үйрену үшін жасап жатырмын.",
-        "ru": "Приложение на Angular для хранения рецептов, которое я делаю, чтобы изучить компоненты, сигналы и TypeScript.",
-        "en": "An Angular application for saving recipes, which I build to learn components, signals and TypeScript.",
-        "fr": "Une application Angular pour enregistrer des recettes, que je construis pour apprendre les composants, les signals et TypeScript."
-      },
-      "role": {
-        "kk": "Барлығы: дизайн және код",
-        "ru": "Всё: дизайн и код",
-        "en": "Everything: design and code",
-        "fr": "Tout : design et code"
+      "team": {
+        "kk": "3 адам",
+        "ru": "3 человека",
+        "en": "3 people",
+        "fr": "3 personnes"
       },
       "stack": [
         "Angular",
-        "TypeScript"
+        "Django REST Framework",
+        "PostgreSQL",
+        "JWT"
       ],
-      "repoUrl": null,
-      "public": false
+      "repoUrl": "https://github.com/nyashkaaaa/webdev-angular-django-project",
+      "public": true,
+      "role": {
+        "kk": "Бэкенд: Django REST API",
+        "ru": "Бэкенд: REST API на Django",
+        "en": "Back end: the Django REST API",
+        "fr": "Back-end : l’API REST Django"
+      }
+    },
+    {
+      "id": "university-system",
+      "kinds": [
+        "code"
+      ],
+      "title": {
+        "kk": "Университеттің ақпараттық жүйесі",
+        "ru": "Информационная система университета",
+        "en": "University information system",
+        "fr": "Système d’information universitaire"
+      },
+      "course": {
+        "kk": "Объектіге бағытталған бағдарламалау және жобалау · 2026",
+        "ru": "ООП и дизайн · 2026",
+        "en": "Object-Oriented Programming and Design · 2026",
+        "fr": "Programmation orientée objet et conception · 2026"
+      },
+      "description": {
+        "kk": "Java тіліндегі консольдік жүйе: студент, оқытушы, менеджер, деканат, зерттеуші және әкімші рөлдері, кесте, жаңалықтар мен өтініштер. Factory және Observer үлгілері қолданылған, Javadoc құжаттамасы бар.",
+        "ru": "Консольная система на Java с ролями студента, преподавателя, менеджера, деканата, исследователя и администратора: расписание, новости, заявки и жалобы. Используются паттерны Factory и Observer, есть документация Javadoc.",
+        "en": "A console system in Java with roles for students, teachers, managers, the dean's office, researchers and admins: schedules, news, requests and complaints. Uses the Factory and Observer patterns and has Javadoc documentation.",
+        "fr": "Un système en console écrit en Java avec des rôles pour étudiants, enseignants, managers, doyenné, chercheurs et administrateurs : emploi du temps, actualités, demandes et plaintes. Patrons Factory et Observer, documentation Javadoc."
+      },
+      "stack": [
+        "Java",
+        "OOP",
+        "Javadoc"
+      ],
+      "repoUrl": "https://github.com/nyashkaaaa/OOP-Project",
+      "public": true,
+      "role": {
+        "kk": "Команда жетекшісі",
+        "ru": "Лидер команды",
+        "en": "Team leader",
+        "fr": "Cheffe d’équipe"
+      },
+      "team": {
+        "kk": "Команда",
+        "ru": "Команда",
+        "en": "Team project",
+        "fr": "Projet d’équipe"
+      }
+    },
+    {
+      "id": "wine-classifier",
+      "kinds": [
+        "data",
+        "code"
+      ],
+      "title": {
+        "kk": "Wine Classifier: ML моделі API ретінде",
+        "ru": "Wine Classifier: ML-модель как API",
+        "en": "Wine Classifier: an ML model as an API",
+        "fr": "Wine Classifier : un modèle de ML en API"
+      },
+      "course": {
+        "kk": "Машиналық оқыту · 2026",
+        "ru": "Машинное обучение · 2026",
+        "en": "Machine Learning · 2026",
+        "fr": "Apprentissage automatique · 2026"
+      },
+      "description": {
+        "kk": "Wine деректер жиынында оқытылған RandomForest моделі FastAPI арқылы REST API ретінде жарияланған және Docker-ге оралған. Streamlit фронтенді бар, ал тәжірибелер мен модель нұсқалары MLflow-да жүргізіледі.",
+        "ru": "Модель RandomForest, обученная на датасете Wine, опубликована как REST API на FastAPI и упакована в Docker. Есть фронтенд на Streamlit, а эксперименты и версии модели ведутся в MLflow.",
+        "en": "A RandomForest model trained on the Wine dataset, served as a REST API with FastAPI and packed in Docker. It has a Streamlit front end, and MLflow tracks the experiments and model versions.",
+        "fr": "Un modèle RandomForest entraîné sur le jeu de données Wine, exposé en API REST avec FastAPI et empaqueté dans Docker. Un front-end Streamlit, et MLflow suit les expériences et les versions du modèle."
+      },
+      "team": {
+        "kk": "Жеке жоба",
+        "ru": "Индивидуальный проект",
+        "en": "Solo project",
+        "fr": "Projet individuel"
+      },
+      "role": {
+        "kk": "Барлығын өзім жасадым",
+        "ru": "Всё сделала сама",
+        "en": "I built it on my own",
+        "fr": "Je l’ai réalisé seule"
+      },
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "FastAPI",
+        "Docker",
+        "Streamlit",
+        "MLflow"
+      ],
+      "repoUrl": "https://github.com/nyashkaaaa/ml-fastapi-docker",
+      "public": true
+    },
+    {
+      "id": "smart-campus",
+      "kinds": [
+        "web",
+        "code"
+      ],
+      "title": {
+        "kk": "Smart Campus: бос аудиториялар",
+        "ru": "Smart Campus: свободные аудитории",
+        "en": "Smart Campus room availability",
+        "fr": "Smart Campus : salles disponibles"
+      },
+      "course": {
+        "kk": "Бағдарламалық инженерия · 2026",
+        "ru": "Программная инженерия · 2026",
+        "en": "Software Engineering · 2026",
+        "fr": "Génie logiciel · 2026"
+      },
+      "description": {
+        "kk": "Кампуста қай аудитория бос екенін тексеретін веб-қосымша. Тек ойдан шығарылған деректер қолданылады, автоматты тесттері бар.",
+        "ru": "Веб-приложение для проверки, свободна ли аудитория в кампусе. Использует только вымышленные данные, есть тесты.",
+        "en": "A web app for checking which campus rooms are free. It uses only fictional booking data and has automated tests.",
+        "fr": "Une application web pour savoir quelles salles du campus sont libres. Données fictives uniquement, avec des tests automatisés."
+      },
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Bolt"
+      ],
+      "repoUrl": "https://github.com/nyashkaaaa/smart-campus-SE",
+      "public": true,
+      "team": {
+        "kk": "Жеке жоба",
+        "ru": "Индивидуальный проект",
+        "en": "Solo project",
+        "fr": "Projet individuel"
+      },
+      "role": {
+        "kk": "Барлығын өзім жасадым, Bolt ЖИ құралының көмегімен",
+        "ru": "Всё сделала сама с помощью ИИ-инструмента Bolt",
+        "en": "I built it on my own with the AI tool Bolt",
+        "fr": "Je l’ai réalisé seule avec l’outil d’IA Bolt"
+      }
     },
     {
       "id": "gym-booking",
+      "kinds": [
+        "analysis",
+        "web",
+        "code"
+      ],
       "title": {
-        "kk": "Спортзал сабақтарына жазылу жүйесі",
-        "ru": "Система записи на занятия в спортзале",
+        "kk": "Спорт залына жазылу жүйесі",
+        "ru": "Система записи в спортзал",
         "en": "Gym class booking system",
         "fr": "Système de réservation de cours de sport"
       },
-      "type": {
-        "kk": "Командалық семестрлік жоба",
-        "ru": "Командный семестровый проект",
-        "en": "Team semester project",
+      "course": {
+        "kk": "Семестрлік командалық жоба",
+        "ru": "Семестровый командный проект",
+        "en": "Semester team project",
         "fr": "Projet d’équipe semestriel"
       },
       "description": {
-        "kk": "Спортзал мүшелері сабақ кестесін көріп, орын брондай алатын жүйе.",
-        "ru": "Система, в которой посетители спортзала видят расписание занятий и записываются на них.",
-        "en": "A system where gym members can see the class schedule and book a place.",
-        "fr": "Un système où les membres d’une salle de sport voient le planning des cours et réservent une place."
+        "kk": "Спорт залдағы сабақтарға жазылуға арналған веб-жүйе: фронтенд, бэкенд және деректер қоры бар.",
+        "ru": "Веб-система для записи на занятия в спортзале: фронтенд, бэкенд и база данных.",
+        "en": "A web system for booking gym classes, with a front end, a back end and a database.",
+        "fr": "Un système web de réservation de cours de sport, avec front-end, back-end et base de données."
+      },
+      "team": {
+        "kk": "Команда",
+        "ru": "Команда",
+        "en": "Team project",
+        "fr": "Projet d’équipe"
       },
       "role": {
-        "kk": "Жүйелік талдау және талаптар",
-        "ru": "Системный анализ и требования",
-        "en": "System analysis and requirements",
-        "fr": "Analyse système et exigences"
+        "kk": "Функционалдық және функционалдық емес талаптарды (FR, NFR) жаздым, сондай-ақ бэкендте, фронтендте және деректер қорында түрлі функцияларды өзгерттім",
+        "ru": "Писала функциональные и нефункциональные требования (FR и NFR), а также меняла разные функции в бэкенде, фронтенде и базе данных",
+        "en": "Wrote the functional and non-functional requirements (FR and NFR) and changed different features in the back end, front end and database",
+        "fr": "J’ai rédigé les exigences fonctionnelles et non fonctionnelles (FR et NFR) et modifié plusieurs fonctionnalités côté back-end, front-end et base de données"
       },
       "stack": [
-        "UML",
-        "Requirements specification"
+        "Requirements",
+        "Front end",
+        "Back end",
+        "Database"
       ],
       "repoUrl": null,
       "public": false
     },
     {
       "id": "beautystore",
+      "kinds": [
+        "analysis"
+      ],
       "title": {
-        "kk": "BeautyStore",
-        "ru": "BeautyStore",
-        "en": "BeautyStore",
-        "fr": "BeautyStore"
+        "kk": "BeautyStore: кейс-стади",
+        "ru": "BeautyStore: кейс",
+        "en": "BeautyStore case study",
+        "fr": "Étude de cas BeautyStore"
       },
-      "type": {
-        "kk": "Командалық жоба (5 адам), Customer Information and E-commerce Systems",
-        "ru": "Командный проект (5 человек), Customer Information and E-commerce Systems",
-        "en": "Team project (5 people), Customer Information and E-commerce Systems",
-        "fr": "Projet d’équipe (5 personnes), Customer Information and E-commerce Systems"
+      "course": {
+        "kk": "Клиенттік ақпарат және электрондық коммерция жүйелері",
+        "ru": "Клиентская информация и системы электронной коммерции",
+        "en": "Customer Information and E-commerce Systems",
+        "fr": "Information client et systèmes de commerce électronique"
       },
       "description": {
-        "kk": "Мыңдаған клиенті бар онлайн косметика дүкені сатып алулар мен тауар қаралымы туралы деректерін пайдаланбаған. Біз мәселені талдап, жекелендіру мен KPI бар электрондық коммерция шешімін ұсындық.",
-        "ru": "Интернет-магазин косметики с тысячами клиентов не использовал данные о покупках и просмотрах товаров. Мы проанализировали проблему и предложили e-commerce-решение с персонализацией и KPI.",
-        "en": "An online cosmetics store with thousands of customers did not use its data on purchases and product views. We analysed the problem and proposed an e-commerce solution with personalisation and KPIs.",
-        "fr": "Une boutique de cosmétiques en ligne avec des milliers de clients n’utilisait pas ses données d’achats et de consultations. Nous avons analysé le problème et proposé une solution e-commerce avec personnalisation et KPI."
+        "kk": "Командалық жоба: мыңдаған клиенті бар ойдан шығарылған онлайн косметика дүкені сатып алу мен қараулар туралы деректерін пайдаланбайды. Біз мәселені талдап, жекелендіру мен KPI-ы бар электрондық коммерция шешімін ұсындық.",
+        "ru": "Командный проект по учебному кейсу: вымышленный онлайн-магазин косметики с тысячами клиентов не использует данные о покупках и просмотрах. Мы проанализировали проблему и предложили e-commerce решение с персонализацией и KPI.",
+        "en": "Team project based on a course case: a fictional online cosmetics store with thousands of customers does not use its data on purchases and product views. We analysed the problem and proposed an e-commerce solution with personalisation and KPIs.",
+        "fr": "Projet d’équipe sur un cas d’étude : une boutique de cosmétiques en ligne fictive, avec des milliers de clients, n’utilise pas ses données d’achats et de consultations. Nous avons analysé le problème et proposé une solution e-commerce avec personnalisation et KPI."
+      },
+      "team": {
+        "kk": "5 адам",
+        "ru": "5 человек",
+        "en": "5 people",
+        "fr": "5 personnes"
       },
       "role": {
-        "kk": "Бизнес-мақсаттар және жүйе функционалы",
-        "ru": "Бизнес-цели и функциональность системы",
-        "en": "Business objectives and system functionality",
-        "fr": "Objectifs métier et fonctionnalités du système"
+        "kk": "Бизнес мақсаттары және жүйенің функциялары: осы бөлімді жазып, қорғадым",
+        "ru": "Бизнес-цели и функциональность системы: подготовила и защитила эту часть",
+        "en": "Business objectives and system functionality: I prepared and presented this part",
+        "fr": "Objectifs business et fonctionnalités du système : j’ai préparé et présenté cette partie"
       },
       "stack": [
-        "Business analysis",
         "E-commerce",
         "KPI"
       ],
       "repoUrl": null,
       "public": false
+    },
+    {
+      "id": "machine-learning",
+      "kinds": [
+        "data",
+        "code"
+      ],
+      "title": {
+        "kk": "Машиналық оқыту бойынша жұмыстар",
+        "ru": "Работы по машинному обучению",
+        "en": "Machine learning coursework",
+        "fr": "Travaux d’apprentissage automatique"
+      },
+      "course": {
+        "kk": "Машиналық оқыту · 2026",
+        "ru": "Машинное обучение · 2026",
+        "en": "Machine Learning · 2026",
+        "fr": "Apprentissage automatique · 2026"
+      },
+      "description": {
+        "kk": "Python тіліндегі практикалық жұмыстар: деректерді зерттеу (EDA), алдын ала өңдеу, PCA, регрессия, классификация, ансамбльдер және кластерлеу.",
+        "ru": "Практические работы на Python: разведочный анализ данных (EDA), предобработка, PCA, регрессия, классификация, ансамбли и кластеризация.",
+        "en": "Practical work in Python: exploratory data analysis, preprocessing, PCA, regression, classification, ensembles and clustering.",
+        "fr": "Travaux pratiques en Python : analyse exploratoire, prétraitement, ACP, régression, classification, méthodes d’ensemble et clustering."
+      },
+      "stack": [
+        "Python",
+        "Jupyter",
+        "scikit-learn",
+        "XGBoost"
+      ],
+      "repoUrl": "https://github.com/nyashkaaaa/machine-learning",
+      "public": true
+    },
+    {
+      "id": "web-labs",
+      "kinds": [
+        "web"
+      ],
+      "title": {
+        "kk": "Веб-әзірлеу зертханалық жұмыстары",
+        "ru": "Лабораторные по веб-разработке",
+        "en": "Web Development labs",
+        "fr": "Travaux pratiques de développement web"
+      },
+      "course": {
+        "kk": "Веб-әзірлеу · 2026",
+        "ru": "Веб-разработка · 2026",
+        "en": "Web Development · 2026",
+        "fr": "Développement web · 2026"
+      },
+      "description": {
+        "kk": "Курс бойынша сегіз зертханалық жұмыс: HTML, CSS, JavaScript және Angular.",
+        "ru": "Восемь лабораторных работ курса: HTML, CSS, JavaScript и Angular.",
+        "en": "Eight lab assignments from the course: HTML, CSS, JavaScript and Angular.",
+        "fr": "Huit travaux pratiques du cours : HTML, CSS, JavaScript et Angular."
+      },
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "repoUrl": "https://github.com/nyashkaaaa/Web-Development",
+      "public": true
+    },
+    {
+      "id": "pp2",
+      "kinds": [
+        "code"
+      ],
+      "title": {
+        "kk": "Бағдарламалау принциптері II",
+        "ru": "Принципы программирования II",
+        "en": "Programming Principles II",
+        "fr": "Principes de programmation II"
+      },
+      "course": {
+        "kk": "Бағдарламалау принциптері II · 2025",
+        "ru": "Принципы программирования II · 2025",
+        "en": "Programming Principles II · 2025",
+        "fr": "Principes de programmation II · 2025"
+      },
+      "description": {
+        "kk": "Python тіліндегі зертханалық жұмыстар: функциялар, кластар және шағын бағдарламалар.",
+        "ru": "Лабораторные работы на Python: функции, классы и небольшие программы.",
+        "en": "Python lab assignments: functions, classes and small programs.",
+        "fr": "Travaux pratiques en Python : fonctions, classes et petits programmes."
+      },
+      "stack": [
+        "Python"
+      ],
+      "repoUrl": "https://github.com/nyashkaaaa/PP2",
+      "public": true
     }
   ]
 }

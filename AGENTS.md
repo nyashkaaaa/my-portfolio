@@ -7,7 +7,7 @@ If a request conflicts with them, say so instead of changing the behaviour silen
 
 ## Scope
 
-- In scope: the eight static pages, the language system, the music player, the galleries, the project list,
+- In scope: the eight static pages, the language system, the Spotify music button, the gallery, accordions, tabs, quiz, flip card, the project list,
   content and translations, `.htaccess`, the key-check tool and documentation.
 - Out of scope unless the owner asks: login, accounts, database, admin panel, comments, analytics,
   e-commerce, any server code. The contact form (FR-13) is optional and not built.
@@ -18,12 +18,14 @@ If a request conflicts with them, say so instead of changing the behaviour silen
 *.html              one file per page; <body data-page="..."> names the page
 css/tokens.css      all colours, fonts, sizes as CSS variables (change the look here)
 css/layout.css      base, header, mobile menu, footer, single 768px breakpoint
-css/components.css  buttons, language switcher, player, home rows, gallery, video, lists, welcome
+css/components.css  buttons, language switcher, music, flip card, quiz, accordions, tabs, gallery, lightbox, welcome
+css/fonts.css       self-hosted Pacifico, Pangolin, Nunito
 js/main.js          entry point; loads page modules on demand
 js/layout.js        header, footer, menu, PAGES list, SITE contact data
 js/i18n.js          I18nService: resolveInitial, setLanguage, t, apply
 js/settings.js      SettingsStore: localStorage "lang", "music"; sessionStorage "music-pos"
-js/player.js        MusicPlayer
+js/spotify.js       Spotify panel and embed, loaded only after a click
+js/ui.js            flip card, tabs, quiz, lightbox, copy email
 js/welcome.js       WelcomeScreen (index.html only)
 js/gallery.js       Gallery for content/works3d.json and content/photos.json
 js/content.js       ContentStore, localize(), SubjectList
@@ -52,7 +54,7 @@ There is no build step and no package manager. Do not add one.
 - JS must not contain visible text. Add a key to all four dictionaries instead.
 - Never use `innerHTML` with dictionary or content data; use `textContent`.
 - Add a new key to all four dictionaries in the same change. Kazakh and French texts must be checked by a person (NFR-08).
-- No new dependencies, libraries, CDNs, external fonts, icon sets or embedded third-party players.
+- No new dependencies, libraries, CDNs, external fonts or icon sets. The only third-party embed is Spotify, loaded on click.
 - Design rules: `border-radius: 0` everywhere; no gradients, shadows, blur, glassmorphism, emoji, icon fonts,
   checkmark bullets, card grids of three, coloured side stripes, animated arrows, Inter/Geist/Grotesk fonts.
   Only short fades, and they must respect `prefers-reduced-motion`.
@@ -64,7 +66,7 @@ There is no build step and no package manager. Do not add one.
 
 - The site stores only `lang` and `music` in localStorage and `music-pos` in sessionStorage. Nothing else.
 - No cookies, analytics, tracking pixels, fingerprinting or requests to other domains.
-- Audio and video must not download before the visitor presses Play (`preload="none"`, audio created on Play).
+- Video must not download before the visitor presses Play (`preload="none"`); Spotify loads only on click.
 - Never publish a phone number, home address, exact birth date, student ID, grades, document scans,
   hometown or school name. Strip EXIF/GPS from every image. Do not use the family photo (IMG-05).
 - Show a repository link only when `"public": true` in `content/projects.json`.

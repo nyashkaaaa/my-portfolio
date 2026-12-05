@@ -1,4 +1,4 @@
-// Layout: header with six links, language switcher, music controls, full-screen mobile menu,
+// Layout: header with six links, language switcher, music button (Spotify), full-screen mobile menu,
 // footer and status box (FR-03, FR-02, FR-14, report 3.4 and 3.5).
 // Header and footer are built from one list, so a link is changed in one place.
 // No visible text is written here: elements only get data-i18n keys, and i18n.js fills them.
@@ -25,9 +25,9 @@ export const PAGES = [
 export const SITE = {
   email: 'CHANGE-ME@example.com',
   github: 'https://github.com/nyashkaaaa',
-  linkedin: 'https://www.linkedin.com/in/CHANGE-ME',
-  spotify: 'https://open.spotify.com/playlist/CHANGE-ME',
-  cv: 'assets/cv/Diana-Dzhadrinova-CV.pdf',
+  linkedin: 'https://www.linkedin.com/in/diana-dzhadrinova-1425a3372/',
+  spotify: 'https://open.spotify.com/playlist/2K6DWdjM3XF2YKMfnjPIhD',
+  spotifyEmbed: 'https://open.spotify.com/embed/playlist/2K6DWdjM3XF2YKMfnjPIhD?utm_source=generator',
 };
 
 const MOBILE_QUERY = window.matchMedia('(max-width: 767.98px)');
@@ -84,36 +84,16 @@ function languageSwitch() {
   );
 }
 
-/** Music controls. Rendered twice (header and menu); player.js keeps both in sync. */
-function playerControls() {
-  return h('div', { class: 'player', role: 'group', 'data-i18n-attr': 'aria-label:player.label' }, [
-    h('button', {
-      type: 'button',
-      class: 'player__toggle',
-      'data-player-toggle': true,
-      'data-state': 'paused',
-      'data-i18n-attr': 'aria-label:player.play',
-    }),
-    h('label', { class: 'player__volume' }, [
-      h('span', { class: 'visually-hidden', 'data-i18n': 'player.volume' }),
-      h('input', {
-        type: 'range',
-        class: 'player__range',
-        min: '0',
-        max: '100',
-        step: '1',
-        value: '40',
-        'data-player-volume': true,
-      }),
-    ]),
-    h('button', {
-      type: 'button',
-      class: 'btn btn--small player__mute',
-      'data-player-mute': true,
-      'aria-pressed': 'false',
-      'data-i18n': 'player.mute',
-    }),
-  ]);
+/** Music button: opens the Spotify panel (js/spotify.js). Rendered in the header and in the menu. */
+function musicButton(extraClass = '') {
+  return h('button', {
+    type: 'button',
+    class: `music-btn ${extraClass}`.trim(),
+    'aria-expanded': 'false',
+    'aria-controls': 'music-panel',
+    'data-music-toggle': true,
+    'data-i18n': 'music.button',
+  });
 }
 
 export function renderHeader(pageId) {
@@ -122,7 +102,7 @@ export function renderHeader(pageId) {
 
   const skip = h('a', { class: 'skip-link', href: '#main', 'data-i18n': 'a11y.skip' });
 
-  const header = h('header', { class: 'site-header' }, [
+  const header = h('header', { class: 'site-header lace-down' }, [
     h('div', { class: 'site-header__inner' }, [
       h('a', { class: 'brand', href: pageUrl('index.html') }, [
         h('span', { class: 'brand__full', 'data-i18n': 'brand.full' }),
@@ -132,7 +112,7 @@ export function renderHeader(pageId) {
         navList(pageId, 'site-nav__list', 'site-nav__link'),
       ]),
       h('div', { class: 'site-header__tools' }, [
-        playerControls(),
+        musicButton(),
         languageSwitch(),
         h('button', {
           type: 'button',
@@ -170,7 +150,7 @@ export function renderHeader(pageId) {
       ]),
       h('nav', { 'data-i18n-attr': 'aria-label:nav.label' }, [navList(pageId, 'menu__list', 'menu__link')]),
       h('section', {}, [h('h2', { class: 'menu__label', 'data-i18n': 'menu.language' }), languageSwitch()]),
-      h('section', {}, [h('h2', { class: 'menu__label', 'data-i18n': 'menu.music' }), playerControls()]),
+      h('section', {}, [h('h2', { class: 'menu__label', 'data-i18n': 'menu.music' }), musicButton('music-btn--menu')]),
     ],
   );
 
@@ -181,7 +161,7 @@ export function renderFooter() {
   const slot = document.querySelector('[data-slot="footer"]');
   if (!slot) return;
 
-  const footer = h('footer', { class: 'site-footer' }, [
+  const footer = h('footer', { class: 'site-footer lace-up' }, [
     h('div', { class: 'container site-footer__inner' }, [
       h('ul', { class: 'site-footer__links' }, [
         h('li', {}, [h('a', { href: pageUrl('privacy.html'), 'data-i18n': 'footer.privacy' })]),
@@ -191,8 +171,6 @@ export function renderFooter() {
       h('p', { class: 'site-footer__note', 'data-i18n': 'footer.ai' }),
       h('p', { class: 'site-footer__credits' }, [
         h('span', { 'data-i18n': 'footer.creditPhotos' }),
-        document.createTextNode(' · '),
-        h('span', { 'data-i18n': 'footer.creditMusic' }),
         document.createTextNode(' · '),
         h('span', { 'data-i18n': 'footer.creditFonts' }),
       ]),
@@ -212,14 +190,12 @@ export function fillSiteLinks(root = document) {
     if (!value) return;
     if (name === 'email') {
       anchor.href = `mailto:${value}`;
-    } else if (name === 'cv') {
-      anchor.href = new URL(value, BASE).pathname;
     } else {
       anchor.href = value;
     }
     // data-site-text: show the address itself as the link text (it is data, not translated text).
     if (anchor.hasAttribute('data-site-text')) {
-      anchor.textContent = value.replace(/^https:\/\/(www\.)?/, '');
+      anchor.textContent = value.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
     }
   });
 }

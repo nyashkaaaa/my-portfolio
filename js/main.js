@@ -1,10 +1,11 @@
-// Entry point for every page (report 3.4). Always starts Layout, I18nService and MusicPlayer,
+// Entry point for every page (report 3.4). Always starts Layout, I18nService, the Spotify button and UI,
 // then only the modules the current page needs, so pages without a gallery do not load gallery code.
 // The page is named by <body data-page="...">.
 
 import { Layout } from './layout.js';
 import { resolveInitial, setLanguage, DEFAULT_LANG } from './i18n.js';
-import { player } from './player.js';
+import { Spotify } from './spotify.js';
+import { UI } from './ui.js';
 
 const page = document.body.dataset.page || 'other';
 
@@ -12,7 +13,6 @@ const PAGE_MODULES = {
   study: async () => (await import('./content.js')).SubjectList.init(),
   projects: async () => (await import('./projects.js')).ProjectList.init(),
   works3d: async () => (await import('./gallery.js')).initGalleries(),
-  hobbies: async () => (await import('./gallery.js')).initGalleries(),
 };
 
 async function start() {
@@ -27,7 +27,8 @@ async function start() {
     loaded = await setLanguage(DEFAULT_LANG, { save: false });
   }
 
-  player.init();
+  Spotify.init();
+  UI.init();
 
   if (firstVisit && page === 'home') {
     const { WelcomeScreen } = await import('./welcome.js');

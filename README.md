@@ -6,8 +6,8 @@ The site is available in Kazakh, Russian, English and French.
 
 - Plain HTML5, CSS and vanilla JavaScript (ES modules). No framework, no build step, no npm packages, no CDN.
 - All visible text is in `i18n/*.json`; projects, subjects and gallery items are in `content/*.json`.
-- No database, no login, no analytics, no cookies set by the site. Only the language and music
-  settings are kept in the visitor's own browser (see `privacy.html`).
+- No database, no login, no analytics, no cookies set by the site. Only the chosen language is kept
+  in the visitor's own browser (see `privacy.html`). Spotify loads only after a click.
 - Hosting: InfinityFree free plan (Apache), HTTPS only.
 
 ## Structure
@@ -15,32 +15,32 @@ The site is available in Kazakh, Russian, English and French.
 ```
 index.html study.html projects.html 3d.html hobbies.html contact.html privacy.html 404.html .htaccess
 css/      tokens.css (colours, fonts, sizes), layout.css (page, header, menu, footer), components.css
-js/       main.js (entry), layout.js, i18n.js, settings.js, player.js, welcome.js, gallery.js, content.js, projects.js
+js/       main.js (entry), layout.js, i18n.js, settings.js, spotify.js, ui.js, welcome.js, gallery.js, content.js, projects.js
 i18n/     en.json kk.json ru.json fr.json  (one flat dictionary per language, same keys)
-content/  works3d.json photos.json projects.json subjects.json
-assets/   img/ video/ audio/ fonts/ cv/
-tools/    check-i18n-keys.js
+content/  works3d.json projects.json subjects.json
+assets/   img/ (img/deco: bow, heart, note SVG) video/ fonts/ (Pacifico, Pangolin, Nunito + OFL licences)
+tools/    check-i18n-keys.js, prepare_media.py
 ```
 
-## Files to add before publishing
+## Photos, renders and video
 
-The repository does not contain media. Add these files (WebP images 200 KB or less, EXIF and GPS removed,
-for example with `exiftool -all= file.webp`):
+The repository does not contain the original photos. Put them in one folder with these names
+(portrait_photo.png, autumn_me.JPG, uni_photo.JPG, cello.png, code.jpg, 3d_1.png ... 3d_6.png, 3d_video.MOV) and run:
 
-| Path | What |
-|---|---|
-| `assets/img/me.webp` | Portrait photo, square, about 760 × 760 |
-| `assets/img/3d-*.webp` and `3d-*-thumb.webp` | 3D renders and small thumbnails (names in `content/works3d.json`) |
-| `assets/img/cello.webp`, `me1.webp`, `me2.webp` and `-thumb` versions | Hobby photos (names in `content/photos.json`) |
-| `assets/video/magic-library.mp4` | Animation converted from `.MOV` (H.264, e.g. `ffmpeg -i IMG_9533.MOV -c:v libx264 -crf 26 -preset veryfast -an magic-library.mp4`) |
-| `assets/video/magic-library-poster.webp` | Poster frame for the video |
-| `assets/audio/background.mp3` | A freely licensed track (CC0 or similar), plus `assets/audio/LICENSE.txt` |
-| `assets/fonts/Anton-Regular.woff2`, `NotoSerif-Regular.woff2`, `NotoSerif-Bold.woff2` | Self-hosted fonts, plus `assets/fonts/OFL.txt` |
-| `assets/cv/Diana-Dzhadrinova-CV.pdf` | CV |
+```
+python3 tools/prepare_media.py /path/to/photos
+```
 
-Then replace every `CHANGE-ME` value (email, LinkedIn, Spotify) in `js/layout.js` (the `SITE` object)
-and the fallback text in `contact.html` and `privacy.html`, the start year `YYYY` in `i18n/*.json`,
-the music credit `TRACK TITLE, AUTHOR (LICENCE)` in `i18n/*.json`, and the example list in `content/subjects.json`.
+It writes WebP files (200 KB or less, all EXIF and GPS data removed) to `assets/img/` and, if ffmpeg is installed,
+the animation as `assets/video/magic-library.mp4` with a poster image. The family photo is not used (privacy, Task #02).
+
+Before publishing, replace `CHANGE-ME@example.com` (email) in `js/layout.js` (the `SITE` object) and in
+`contact.html` and `privacy.html`, and give the sixth 3D render a title in `content/works3d.json`.
+
+## Music
+
+Music is Diana's Spotify playlist in Spotify's own embedded player (report decision D2, updated).
+Nothing from Spotify loads until the visitor presses "Music" in the header or "Load the player" on the Hobbies page.
 
 ## Run locally
 
@@ -94,7 +94,8 @@ English fallback text in the HTML that differs from `en.json`, inline `style` at
 
 ## Credits
 
-- Fonts: Anton and Noto Serif, SIL Open Font License 1.1.
+- Fonts: Pacifico, Pangolin and Nunito (Fontsource builds), SIL Open Font License 1.1, licences in assets/fonts/.
+- Ornaments (bow, heart, note) in assets/img/deco: drawn for this site.
 - Photos: Mariya Mamedova, used with permission.
 - 3D renders and animation: own work, © Diana Dzhadrinova.
 - Built with AI assistance; all code and text reviewed by me.

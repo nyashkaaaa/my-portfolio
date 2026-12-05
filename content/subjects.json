@@ -1,77 +1,293 @@
 {
-  "_comment": "EXAMPLE LIST, NOT REAL DATA: replace with the subjects you have actually completed (from your transcript). No grades, ever.",
+  "_comment": "Subjects by semester from the official transcript, without grades (FR-06). current: true = semester in progress, not counted as completed.",
   "items": [
     {
-      "id": "s01",
-      "name": {
-        "kk": "Бағдарламалауға кіріспе",
-        "ru": "Введение в программирование",
-        "en": "Introduction to Programming",
-        "fr": "Introduction à la programmation"
-      }
+      "id": "2024-fall",
+      "title": {
+        "kk": "Күзгі семестр 2024",
+        "ru": "Осенний семестр 2024",
+        "en": "Autumn semester 2024",
+        "fr": "Semestre d’automne 2024"
+      },
+      "period": {
+        "kk": "1-курс",
+        "ru": "1 курс",
+        "en": "Year 1",
+        "fr": "1re année"
+      },
+      "current": false,
+      "subjects": [
+        {
+          "kk": "Шетел тілі (ағылшын, C1)",
+          "ru": "Иностранный язык (английский, C1)",
+          "en": "Foreign Language (English, C1)",
+          "fr": "Langue étrangère (anglais, C1)"
+        },
+        {
+          "kk": "Ақпараттық-коммуникациялық технологиялар",
+          "ru": "Информационно-коммуникационные технологии",
+          "en": "Information and Communication Technologies",
+          "fr": "Technologies de l’information et de la communication"
+        },
+        {
+          "kk": "Қазақстан тарихы",
+          "ru": "История Казахстана",
+          "en": "History of Kazakhstan",
+          "fr": "Histoire du Kazakhstan"
+        },
+        {
+          "kk": "Математикалық талдау 1 (Calculus 1)",
+          "ru": "Исчисление 1",
+          "en": "Calculus 1",
+          "fr": "Calcul 1"
+        },
+        {
+          "kk": "Инженерлерге арналған сызықтық алгебра",
+          "ru": "Линейная алгебра для инженеров",
+          "en": "Linear Algebra for Engineers",
+          "fr": "Algèbre linéaire pour ingénieurs"
+        }
+      ]
     },
     {
-      "id": "s02",
-      "name": {
-        "kk": "Объектіге бағытталған бағдарламалау",
-        "ru": "Объектно-ориентированное программирование",
-        "en": "Object-Oriented Programming",
-        "fr": "Programmation orientée objet"
-      }
+      "id": "2025-spring",
+      "title": {
+        "kk": "Көктемгі семестр 2025",
+        "ru": "Весенний семестр 2025",
+        "en": "Spring semester 2025",
+        "fr": "Semestre de printemps 2025"
+      },
+      "period": {
+        "kk": "1-курс",
+        "ru": "1 курс",
+        "en": "Year 1",
+        "fr": "1re année"
+      },
+      "current": false,
+      "subjects": [
+        {
+          "kk": "Дискретті құрылымдар",
+          "ru": "Дискретные структуры",
+          "en": "Discrete Structures",
+          "fr": "Structures discrètes"
+        },
+        {
+          "kk": "Шетел тілі (ағылшын, C1)",
+          "ru": "Иностранный язык (английский, C1)",
+          "en": "Foreign Language (English, C1)",
+          "fr": "Langue étrangère (anglais, C1)"
+        },
+        {
+          "kk": "Математикалық талдау 2 (Calculus 2)",
+          "ru": "Исчисление 2",
+          "en": "Calculus 2",
+          "fr": "Calcul 2"
+        },
+        {
+          "kk": "Әлеуметтік-саяси білім модулі (саясаттану, әлеуметтану, мәдениеттану, психология)",
+          "ru": "Модуль социально-политических знаний (политология, социология, культурология, психология)",
+          "en": "Socio-Political Knowledge Module (political science, sociology, cultural studies, psychology)",
+          "fr": "Module de savoirs socio-politiques (science politique, sociologie, études culturelles, psychologie)"
+        },
+        {
+          "kk": "Бағдарламалау принциптері I",
+          "ru": "Принципы программирования I",
+          "en": "Programming Principles I",
+          "fr": "Principes de programmation I"
+        },
+        {
+          "kk": "Философия",
+          "ru": "Философия",
+          "en": "Philosophy",
+          "fr": "Philosophie"
+        }
+      ]
     },
     {
-      "id": "s03",
-      "name": {
-        "kk": "Дискретті математика",
-        "ru": "Дискретная математика",
-        "en": "Discrete Mathematics",
-        "fr": "Mathématiques discrètes"
-      }
+      "id": "2025-summer",
+      "title": {
+        "kk": "Жазғы семестр 2025",
+        "ru": "Летний семестр 2025",
+        "en": "Summer semester 2025",
+        "fr": "Semestre d’été 2025"
+      },
+      "period": {
+        "kk": "1-курс",
+        "ru": "1 курс",
+        "en": "Year 1",
+        "fr": "1re année"
+      },
+      "current": false,
+      "subjects": [
+        {
+          "kk": "Бағдарламалау принциптері II",
+          "ru": "Принципы программирования II",
+          "en": "Programming Principles II",
+          "fr": "Principes de programmation II"
+        }
+      ]
     },
     {
-      "id": "s04",
-      "name": {
-        "kk": "Математикалық талдау",
-        "ru": "Математический анализ",
-        "en": "Calculus",
-        "fr": "Analyse mathématique"
-      }
+      "id": "2025-fall",
+      "title": {
+        "kk": "Күзгі семестр 2025",
+        "ru": "Осенний семестр 2025",
+        "en": "Autumn semester 2025",
+        "fr": "Semestre d’automne 2025"
+      },
+      "period": {
+        "kk": "2-курс",
+        "ru": "2 курс",
+        "en": "Year 2",
+        "fr": "2e année"
+      },
+      "current": false,
+      "subjects": [
+        {
+          "kk": "Алгоритмдер және деректер құрылымдары",
+          "ru": "Алгоритмы и структуры данных",
+          "en": "Algorithms and Data Structures",
+          "fr": "Algorithmes et structures de données"
+        },
+        {
+          "kk": "Компьютерлік жүйелер архитектурасы",
+          "ru": "Архитектура компьютерных систем",
+          "en": "Computer Systems Architecture",
+          "fr": "Architecture des systèmes informatiques"
+        },
+        {
+          "kk": "Деректер қоры",
+          "ru": "Базы данных",
+          "en": "Databases",
+          "fr": "Bases de données"
+        },
+        {
+          "kk": "Қазақ тілі (A0)",
+          "ru": "Казахский язык (A0)",
+          "en": "Kazakh Language (A0)",
+          "fr": "Langue kazakhe (A0)"
+        },
+        {
+          "kk": "Статистика",
+          "ru": "Статистика",
+          "en": "Statistics",
+          "fr": "Statistiques"
+        },
+        {
+          "kk": "Дене шынықтыру",
+          "ru": "Физическая культура",
+          "en": "Physical Education",
+          "fr": "Éducation physique"
+        }
+      ]
     },
     {
-      "id": "s05",
-      "name": {
-        "kk": "Дерекқор жүйелері",
-        "ru": "Системы баз данных",
-        "en": "Database Systems",
-        "fr": "Systèmes de bases de données"
-      }
+      "id": "2026-spring",
+      "title": {
+        "kk": "Көктемгі семестр 2026",
+        "ru": "Весенний семестр 2026",
+        "en": "Spring semester 2026",
+        "fr": "Semestre de printemps 2026"
+      },
+      "period": {
+        "kk": "2-курс",
+        "ru": "2 курс",
+        "en": "Year 2",
+        "fr": "2e année"
+      },
+      "current": false,
+      "subjects": [
+        {
+          "kk": "3D модельдеу",
+          "ru": "3D-моделирование",
+          "en": "3D Modelling",
+          "fr": "Modélisation 3D"
+        },
+        {
+          "kk": "Веб-әзірлеу",
+          "ru": "Веб-разработка",
+          "en": "Web Development",
+          "fr": "Développement web"
+        },
+        {
+          "kk": "IT инфрақұрылымы және компьютерлік желілер",
+          "ru": "ИТ-инфраструктура и компьютерные сети",
+          "en": "IT Infrastructure and Computer Networks",
+          "fr": "Infrastructure informatique et réseaux"
+        },
+        {
+          "kk": "Жалпы қазақ тілі I (A1)",
+          "ru": "Общий казахский язык I (A1)",
+          "en": "General Kazakh Language I (A1)",
+          "fr": "Kazakh général I (A1)"
+        },
+        {
+          "kk": "Объектіге бағытталған бағдарламалау және жобалау",
+          "ru": "Объектно-ориентированное программирование и дизайн",
+          "en": "Object-Oriented Programming and Design",
+          "fr": "Programmation orientée objet et conception"
+        },
+        {
+          "kk": "Дене шынықтыру",
+          "ru": "Физическая культура",
+          "en": "Physical Education",
+          "fr": "Éducation physique"
+        }
+      ]
     },
     {
-      "id": "s06",
-      "name": {
-        "kk": "Веб-әзірлеу",
-        "ru": "Веб-разработка",
-        "en": "Web Development",
-        "fr": "Développement web"
-      }
-    },
-    {
-      "id": "s07",
-      "name": {
-        "kk": "Ақпараттық жүйелер негіздері",
-        "ru": "Основы информационных систем",
-        "en": "Fundamentals of Information Systems",
-        "fr": "Fondements des systèmes d’information"
-      }
-    },
-    {
-      "id": "s08",
-      "name": {
-        "kk": "Статистика",
-        "ru": "Статистика",
-        "en": "Statistics",
-        "fr": "Statistiques"
-      }
+      "id": "2026-fall",
+      "title": {
+        "kk": "Күзгі семестр 2026 (қазір)",
+        "ru": "Осенний семестр 2026 (сейчас)",
+        "en": "Autumn semester 2026 (now)",
+        "fr": "Semestre d’automne 2026 (en cours)"
+      },
+      "period": {
+        "kk": "3-курс",
+        "ru": "3 курс",
+        "en": "Year 3",
+        "fr": "3e année"
+      },
+      "current": true,
+      "subjects": [
+        {
+          "kk": "Бағдарламалық қамтамасыз етуді әзірлеу құралдары",
+          "ru": "Инструментальные средства разработки ПО",
+          "en": "Software Development Tools",
+          "fr": "Outils de développement logiciel"
+        },
+        {
+          "kk": "Машиналық оқыту",
+          "ru": "Машинное обучение",
+          "en": "Machine Learning",
+          "fr": "Apprentissage automatique"
+        },
+        {
+          "kk": "Киберқауіпсіздік негіздері",
+          "ru": "Основы кибербезопасности",
+          "en": "Cybersecurity Fundamentals",
+          "fr": "Fondamentaux de la cybersécurité"
+        },
+        {
+          "kk": "Ақпараттық жүйелерге арналған бизнес негіздері",
+          "ru": "Основы бизнеса для информационных систем",
+          "en": "Business Fundamentals for Information Systems",
+          "fr": "Fondamentaux du business pour les systèmes d’information"
+        },
+        {
+          "kk": "Ақпараттық жүйелер негіздері",
+          "ru": "Основы информационных систем",
+          "en": "Fundamentals of Information Systems",
+          "fr": "Fondamentaux des systèmes d’information"
+        },
+        {
+          "kk": "Француз тілі (A1)",
+          "ru": "Французский язык (A1)",
+          "en": "French Language (A1)",
+          "fr": "Langue française (A1)"
+        }
+      ]
     }
   ]
 }

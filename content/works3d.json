@@ -1,12 +1,12 @@
 {
-  "_comment": "Gallery on 3d.html. Images: WebP, 200 KB or less, EXIF removed. thumb: small version (about 480 px wide). software: null hides the row. TODO: check alt texts and software for each work.",
+  "_comment": "Gallery on 3d.html. Images made by tools/prepare_media.py (WebP, EXIF removed). File names follow the original renders: 3d_6 = living room, 3d_1 = kitchen.",
   "items": [
     {
-      "id": "3d-01",
-      "src": "assets/img/3d-living-room.webp",
-      "thumb": "assets/img/3d-living-room-thumb.webp",
+      "id": "3d-6",
+      "src": "assets/img/3d-6.webp",
+      "thumb": "assets/img/3d-6-thumb.webp",
       "width": 1600,
-      "height": 1200,
+      "height": 1000,
       "title": {
         "kk": "Қонақ бөлмесі",
         "ru": "Гостиная",
@@ -20,25 +20,69 @@
         "fr": "Scène 3D"
       },
       "description": {
-        "kk": "Интерьер сахнасы: модельдеу, материалдар, жарық және соңғы рендер.",
-        "ru": "Интерьерная сцена: моделирование, материалы, свет и финальный рендер.",
-        "en": "Interior scene: modelling, materials, lighting and final render.",
-        "fr": "Scène d’intérieur : modélisation, matériaux, éclairage et rendu final."
+        "kk": "3ds Max бағдарламасында жасалған интерьер сахнасы: модельдеу, материалдар, жарық және рендер.",
+        "ru": "Интерьерная сцена в 3ds Max: моделирование, материалы, свет и рендер.",
+        "en": "Interior scene made in 3ds Max: modelling, materials, lighting and render.",
+        "fr": "Scène d’intérieur réalisée dans 3ds Max : modélisation, matériaux, éclairage et rendu."
       },
-      "software": "Blender",
+      "software": "3ds Max",
+      "made": {
+        "kk": "3D модельдеу курсы, ҚБТУ, 2026 көктемі · 3 адамдық команда",
+        "ru": "Курс «3D-моделирование», КБТУ, весна 2026 · команда из 3 человек",
+        "en": "3D Modelling course, KBTU, spring 2026 · team of 3",
+        "fr": "Cours de modélisation 3D, KBTU, printemps 2026 · équipe de 3"
+      },
       "alt": {
-        "kk": "Қонақ бөлмесі интерьерінің 3D рендері",
-        "ru": "3D-рендер интерьера гостиной",
-        "en": "3D render of a living room interior",
-        "fr": "Rendu 3D de l’intérieur d’un salon"
+        "kk": "Теледидары, қызыл диваны және жапон суреттері бар қонақ бөлмесінің 3D рендері",
+        "ru": "3D-рендер гостиной с телевизором, красным диваном и японскими картинами",
+        "en": "3D render of a living room with a TV, a red sofa and Japanese paintings",
+        "fr": "Rendu 3D d’un salon avec une télévision, un canapé rouge et des peintures japonaises"
       }
     },
     {
-      "id": "3d-02",
-      "src": "assets/img/3d-bathroom.webp",
-      "thumb": "assets/img/3d-bathroom-thumb.webp",
+      "id": "3d-1",
+      "src": "assets/img/3d-1.webp",
+      "thumb": "assets/img/3d-1-thumb.webp",
       "width": 1600,
-      "height": 1200,
+      "height": 1000,
+      "title": {
+        "kk": "Ас үй",
+        "ru": "Кухня",
+        "en": "Kitchen",
+        "fr": "Cuisine"
+      },
+      "subtitle": {
+        "kk": "3D сахна",
+        "ru": "3D-сцена",
+        "en": "3D scene",
+        "fr": "Scène 3D"
+      },
+      "description": {
+        "kk": "3ds Max бағдарламасында жасалған интерьер сахнасы: модельдеу, материалдар, жарық және рендер.",
+        "ru": "Интерьерная сцена в 3ds Max: моделирование, материалы, свет и рендер.",
+        "en": "Interior scene made in 3ds Max: modelling, materials, lighting and render.",
+        "fr": "Scène d’intérieur réalisée dans 3ds Max : modélisation, matériaux, éclairage et rendu."
+      },
+      "software": "3ds Max",
+      "made": {
+        "kk": "3D модельдеу курсы, ҚБТУ, 2026 көктемі · 3 адамдық команда",
+        "ru": "Курс «3D-моделирование», КБТУ, весна 2026 · команда из 3 человек",
+        "en": "3D Modelling course, KBTU, spring 2026 · team of 3",
+        "fr": "Cours de modélisation 3D, KBTU, printemps 2026 · équipe de 3"
+      },
+      "alt": {
+        "kk": "Аралы бар жапон стиліндегі ас үйдің 3D рендері",
+        "ru": "3D-рендер кухни в японском стиле с островом",
+        "en": "3D render of a Japanese-style kitchen with an island",
+        "fr": "Rendu 3D d’une cuisine de style japonais avec un îlot"
+      }
+    },
+    {
+      "id": "3d-2",
+      "src": "assets/img/3d-2.webp",
+      "thumb": "assets/img/3d-2-thumb.webp",
+      "width": 1600,
+      "height": 1000,
       "title": {
         "kk": "Жуынатын бөлме",
         "ru": "Ванная комната",
@@ -52,25 +96,31 @@
         "fr": "Scène 3D"
       },
       "description": {
-        "kk": "Интерьер сахнасы: модельдеу, материалдар, жарық және соңғы рендер.",
-        "ru": "Интерьерная сцена: моделирование, материалы, свет и финальный рендер.",
-        "en": "Interior scene: modelling, materials, lighting and final render.",
-        "fr": "Scène d’intérieur : modélisation, matériaux, éclairage et rendu final."
+        "kk": "3ds Max бағдарламасында жасалған интерьер сахнасы: модельдеу, материалдар, жарық және рендер.",
+        "ru": "Интерьерная сцена в 3ds Max: моделирование, материалы, свет и рендер.",
+        "en": "Interior scene made in 3ds Max: modelling, materials, lighting and render.",
+        "fr": "Scène d’intérieur réalisée dans 3ds Max : modélisation, matériaux, éclairage et rendu."
       },
-      "software": null,
+      "software": "3ds Max",
+      "made": {
+        "kk": "3D модельдеу курсы, ҚБТУ, 2026 көктемі · 3 адамдық команда",
+        "ru": "Курс «3D-моделирование», КБТУ, весна 2026 · команда из 3 человек",
+        "en": "3D Modelling course, KBTU, spring 2026 · team of 3",
+        "fr": "Cours de modélisation 3D, KBTU, printemps 2026 · équipe de 3"
+      },
       "alt": {
-        "kk": "Жуынатын бөлме интерьерінің 3D рендері",
-        "ru": "3D-рендер интерьера ванной комнаты",
-        "en": "3D render of a bathroom interior",
-        "fr": "Rendu 3D de l’intérieur d’une salle de bain"
+        "kk": "Дөңгелек айнасы мен шамдары бар жуынатын бөлменің 3D рендері",
+        "ru": "3D-рендер ванной комнаты с круглым зеркалом и светильниками",
+        "en": "3D render of a bathroom with a round mirror and wall lamps",
+        "fr": "Rendu 3D d’une salle de bain avec un miroir rond et des appliques"
       }
     },
     {
-      "id": "3d-03",
-      "src": "assets/img/3d-magic-library.webp",
-      "thumb": "assets/img/3d-magic-library-thumb.webp",
+      "id": "3d-3",
+      "src": "assets/img/3d-3.webp",
+      "thumb": "assets/img/3d-3-thumb.webp",
       "width": 1600,
-      "height": 1200,
+      "height": 1000,
       "title": {
         "kk": "Сиқырлы кітапхана",
         "ru": "Магическая библиотека",
@@ -84,29 +134,35 @@
         "fr": "Scène 3D et animation"
       },
       "description": {
-        "kk": "Қиял-ғажайып кітапхана сахнасы. Осы сахнаның анимациясы беттің төменгі жағында.",
-        "ru": "Сказочная библиотека. Анимация этой сцены находится ниже на странице.",
-        "en": "A fantasy library scene. The animation of this scene is further down the page.",
-        "fr": "Une bibliothèque imaginaire. L’animation de cette scène se trouve plus bas sur la page."
+        "kk": "3ds Max бағдарламасындағы сахна. Осы сахнаның анимациясы төменде.",
+        "ru": "Сцена в 3ds Max. Анимация этой сцены есть ниже на странице.",
+        "en": "A scene made in 3ds Max. The animation of this scene is further down the page.",
+        "fr": "Scène réalisée dans 3ds Max. L’animation de cette scène se trouve plus bas sur la page."
       },
-      "software": null,
+      "software": "3ds Max",
+      "made": {
+        "kk": "3D модельдеу курсы, ҚБТУ, 2026 көктемі · 3 адамдық команда",
+        "ru": "Курс «3D-моделирование», КБТУ, весна 2026 · команда из 3 человек",
+        "en": "3D Modelling course, KBTU, spring 2026 · team of 3",
+        "fr": "Cours de modélisation 3D, KBTU, printemps 2026 · équipe de 3"
+      },
       "alt": {
-        "kk": "Биік кітап сөрелері бар сиқырлы кітапхананың 3D рендері",
-        "ru": "3D-рендер магической библиотеки с высокими книжными полками",
-        "en": "3D render of a magic library with tall bookshelves",
-        "fr": "Rendu 3D d’une bibliothèque magique aux hautes étagères"
+        "kk": "Кітап сөрелері, шамдар және сиқырлы шары бар кітапхананың 3D рендері",
+        "ru": "3D-рендер библиотеки с книжными полками, свечами и магическим символом",
+        "en": "3D render of a library with bookshelves, candles and a glowing magic symbol",
+        "fr": "Rendu 3D d’une bibliothèque avec des étagères, des bougies et un symbole magique lumineux"
       }
     },
     {
-      "id": "3d-04",
-      "src": "assets/img/3d-japanese-house-1.webp",
-      "thumb": "assets/img/3d-japanese-house-1-thumb.webp",
+      "id": "3d-4",
+      "src": "assets/img/3d-4.webp",
+      "thumb": "assets/img/3d-4-thumb.webp",
       "width": 1600,
-      "height": 1200,
+      "height": 1000,
       "title": {
         "kk": "Бақшасы бар жапон үйі",
         "ru": "Японский дом с садом",
-        "en": "Japanese house with garden",
+        "en": "Japanese house with a garden",
         "fr": "Maison japonaise avec jardin"
       },
       "subtitle": {
@@ -116,30 +172,36 @@
         "fr": "Scène 3D"
       },
       "description": {
-        "kk": "Интерьер сахнасы: модельдеу, материалдар, жарық және соңғы рендер.",
-        "ru": "Интерьерная сцена: моделирование, материалы, свет и финальный рендер.",
-        "en": "Interior scene: modelling, materials, lighting and final render.",
-        "fr": "Scène d’intérieur : modélisation, matériaux, éclairage et rendu final."
+        "kk": "3ds Max бағдарламасында жасалған интерьер сахнасы: модельдеу, материалдар, жарық және рендер.",
+        "ru": "Интерьерная сцена в 3ds Max: моделирование, материалы, свет и рендер.",
+        "en": "Interior scene made in 3ds Max: modelling, materials, lighting and render.",
+        "fr": "Scène d’intérieur réalisée dans 3ds Max : modélisation, matériaux, éclairage et rendu."
       },
-      "software": null,
+      "software": "3ds Max",
+      "made": {
+        "kk": "3D модельдеу курсы, ҚБТУ, 2026 көктемі · 3 адамдық команда",
+        "ru": "Курс «3D-моделирование», КБТУ, весна 2026 · команда из 3 человек",
+        "en": "3D Modelling course, KBTU, spring 2026 · team of 3",
+        "fr": "Cours de modélisation 3D, KBTU, printemps 2026 · équipe de 3"
+      },
       "alt": {
-        "kk": "Бақшасы бар жапон үйінің 3D рендері, бірінші көрініс",
-        "ru": "3D-рендер японского дома с садом, первый ракурс",
-        "en": "3D render of a Japanese house with a garden, first view",
-        "fr": "Rendu 3D d’une maison japonaise avec jardin, première vue"
+        "kk": "Сакура ағашы мен беседкасы бар жапон үйінің 3D рендері",
+        "ru": "3D-рендер японского дома с сакурой и беседкой",
+        "en": "3D render of a Japanese house with a cherry tree and a pavilion",
+        "fr": "Rendu 3D d’une maison japonaise avec un cerisier et un pavillon"
       }
     },
     {
-      "id": "3d-05",
-      "src": "assets/img/3d-japanese-house-2.webp",
-      "thumb": "assets/img/3d-japanese-house-2-thumb.webp",
+      "id": "3d-5",
+      "src": "assets/img/3d-5.webp",
+      "thumb": "assets/img/3d-5-thumb.webp",
       "width": 1600,
-      "height": 1200,
+      "height": 1000,
       "title": {
-        "kk": "Бақшасы бар жапон үйі",
-        "ru": "Японский дом с садом",
-        "en": "Japanese house with garden",
-        "fr": "Maison japonaise avec jardin"
+        "kk": "Жапон үйі: басқа көрініс",
+        "ru": "Японский дом: другой ракурс",
+        "en": "Japanese house: another view",
+        "fr": "Maison japonaise : autre vue"
       },
       "subtitle": {
         "kk": "3D сахна",
@@ -148,17 +210,23 @@
         "fr": "Scène 3D"
       },
       "description": {
-        "kk": "Интерьер сахнасы: модельдеу, материалдар, жарық және соңғы рендер.",
-        "ru": "Интерьерная сцена: моделирование, материалы, свет и финальный рендер.",
-        "en": "Interior scene: modelling, materials, lighting and final render.",
-        "fr": "Scène d’intérieur : modélisation, matériaux, éclairage et rendu final."
+        "kk": "3ds Max бағдарламасында жасалған интерьер сахнасы: модельдеу, материалдар, жарық және рендер.",
+        "ru": "Интерьерная сцена в 3ds Max: моделирование, материалы, свет и рендер.",
+        "en": "Interior scene made in 3ds Max: modelling, materials, lighting and render.",
+        "fr": "Scène d’intérieur réalisée dans 3ds Max : modélisation, matériaux, éclairage et rendu."
       },
-      "software": null,
+      "software": "3ds Max",
+      "made": {
+        "kk": "3D модельдеу курсы, ҚБТУ, 2026 көктемі · 3 адамдық команда",
+        "ru": "Курс «3D-моделирование», КБТУ, весна 2026 · команда из 3 человек",
+        "en": "3D Modelling course, KBTU, spring 2026 · team of 3",
+        "fr": "Cours de modélisation 3D, KBTU, printemps 2026 · équipe de 3"
+      },
       "alt": {
-        "kk": "Бақшасы бар жапон үйінің 3D рендері, екінші көрініс",
-        "ru": "3D-рендер японского дома с садом, второй ракурс",
-        "en": "3D render of a Japanese house with a garden, second view",
-        "fr": "Rendu 3D d’une maison japonaise avec jardin, seconde vue"
+        "kk": "Қызыл тории қақпасы бар жапон үйінің 3D рендері",
+        "ru": "3D-рендер японского дома с красными воротами тории",
+        "en": "3D render of the Japanese house with a red torii gate",
+        "fr": "Rendu 3D de la maison japonaise avec un torii rouge"
       }
     }
   ]

@@ -1,69 +1,47 @@
-/* Design tokens (report 3.10). Change the look of the whole site here. */
-
-@font-face {
-  font-family: "Anton";
-  src: url("../assets/fonts/Anton-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Noto Serif";
-  src: url("../assets/fonts/NotoSerif-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Noto Serif";
-  src: url("../assets/fonts/NotoSerif-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+/* Design tokens (report 3.10). Change the look of the whole site here.
+   Style: scrapbook / lace, chocolate brown and pink, from Diana's reference pictures.
+   Fonts are declared in css/fonts.css (self-hosted, all of them include Kazakh letters). */
 
 :root {
-  /* Colours from the report */
+  /* Palette from the report */
   --pink: #fa94c4;
   --rose: #f494b5;
   --cream: #ffddbd;
   --brown: #8c6551;
   --dark-brown: #725349;
 
-  /* Added: darker ink for text on pink and for the focus ring.
-     Dark brown on pink is only 3.31:1, ink on pink is 5.34:1, ink on cream 8.64:1. */
-  --ink: #4e362e;
+  /* Extra shades of the same palette */
+  --ink: #4e362e;          /* text on pink and cream, 8.6:1 on cream */
+  --choc: #5a3d33;         /* chocolate panels */
+  --choc-dark: #45302a;
+  --paper: #fff3e6;        /* light paper for cards and polaroids (not pure white) */
+  --blush: #ffe8ef;        /* very light pink for panels */
+  --pink-soft: #fcc3dc;
 
   /* Roles */
   --color-bg: var(--cream);
-  --color-text: var(--dark-brown);
+  --color-text: var(--ink);
   --color-heading: var(--ink);
-  --color-border: var(--brown);      /* 3.99:1 on cream: fine for borders, not for text */
+  --color-border: var(--choc);
   --color-accent: var(--pink);
-  --color-accent-2: var(--rose);
-  --color-on-accent: var(--ink);
-  --color-strong-bg: var(--dark-brown);
-  --color-on-strong: var(--cream);   /* 5.36:1 */
+  --color-strong-bg: var(--choc);
+  --color-on-strong: var(--cream);   /* 7.4:1 on chocolate */
   --color-focus: var(--ink);
 
-  /* Fonts. Anton may miss some Kazakh letters; the browser then falls back
-     glyph by glyph to the next condensed font in the list (report 3.10, NFR-08). */
-  --font-display: "Anton", "Arial Narrow", "Liberation Sans Narrow", "Noto Serif", serif;
-  --font-body: "Noto Serif", Georgia, "Times New Roman", serif;
-  --display-weight: 400;
+  /* Fonts */
+  --font-script: "Pacifico", "Brush Script MT", cursive;
+  --font-hand: "Pangolin", "Comic Sans MS", "Nunito", sans-serif;
+  --font-body: "Nunito", "Trebuchet MS", Arial, sans-serif;
 
   /* Type scale */
-  --fs-small: 0.875rem;
+  --fs-small: 0.9rem;
   --fs-body: 1.0625rem;
-  --fs-lead: 1.25rem;
-  --fs-h3: 1.375rem;
-  --fs-h2: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
-  --fs-h1: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
-  --fs-name: clamp(3rem, 1rem + 6.5vw, 7rem);
-  --lh-body: 1.6;
-  --lh-tight: 1.02;
+  --fs-lead: 1.2rem;
+  --fs-h3: 1.3rem;
+  --fs-h2: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem);
+  --fs-h1: clamp(2.4rem, 1.6rem + 3.6vw, 4.2rem);
+  --fs-name: clamp(2.6rem, 1.4rem + 4.4vw, 5.2rem);
+  --lh-body: 1.65;
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -76,30 +54,24 @@
   --space-8: 4.5rem;
 
   /* Sizes */
-  --container: 75rem;
+  --container: 72rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --tap: 44px;
-  --border: 2px;
-  --radius: 0;
-  --header-h: 4.5rem;
+  --border: 3px;
+  --header-h: 4.75rem;
 
-  /* Motion: only short fades */
-  --fade: 180ms ease-out;
-}
+  /* Decorations, drawn with CSS only (no images): small polka dots for ribbons and badges */
+  --dots: radial-gradient(circle, var(--choc) 2.2px, transparent 2.6px) 0 0 / 14px 14px;
+  --dots-light: radial-gradient(circle, rgb(255 243 230 / 0.9) 2.2px, transparent 2.6px) 0 0 / 14px 14px;
 
-/* Anton has no Kazakh letters (and the usual Google Fonts build has no Cyrillic at all), so
-   Kazakh and Russian headings use bold Noto Serif instead of mixing two fonts in one word (NFR-08).
-   If you download an Anton build that covers Cyrillic and ә ғ қ ң ө ұ ү һ і, delete this block. */
-:root:lang(kk),
-:root:lang(ru) {
-  --font-display: "Noto Serif", Georgia, "Times New Roman", serif;
-  --display-weight: 700;
-  --fs-name: clamp(2.25rem, 0.8rem + 5.5vw, 6rem);
-  --fs-h1: clamp(2.25rem, 1.2rem + 4vw, 4.5rem);
+  /* Motion: short and gentle; switched off with reduced motion */
+  --fade: 200ms ease-out;
+  --flip: 600ms cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --fade: 0ms linear;
+    --flip: 0ms linear;
   }
 }

@@ -2,7 +2,7 @@
 // Texts inside content files are stored per language: { "kk": "...", "ru": "...", "en": "...", "fr": "..." }.
 // Also holds SubjectList (FR-06), the simplest list built from content.
 
-import { getLanguage, apply, DEFAULT_LANG } from './i18n.js';
+import { getLanguage, apply, t, DEFAULT_LANG } from './i18n.js';
 
 const cache = new Map();
 
@@ -44,26 +44,71 @@ export function showNote(container, key) {
   apply(container);
 }
 
-/** Completed subjects, without grades (FR-06). Renders into <ul data-subjects>. */
+/**
+ * Subjects by semester (FR-06), without grades. Renders accordions into [data-subjects]:
+ * each semester is a <details> with its subjects. The semester in progress is marked.
+ * The badge [data-subject-count] shows how many subjects are completed.
+ */
 export const SubjectList = {
   async init() {
-    const list = document.querySelector('[data-subjects]');
-    if (!list) return;
-    let items;
+    const root = document.querySelector('[data-subjects]');
+    if (!root) return;
+    let semesters;
     try {
-      items = await ContentStore.load('subjects');
+      semesters = await ContentStore.load('subjects');
     } catch {
-      showNote(list, 'content.loadError');
+      showNote(root, 'content.loadError');
       return;
     }
+    const badge = document.querySelector('[data-subject-count]');
+    const completed = semesters
+      .filter((semester) => !semester.current)
+      .reduce((sum, semester) => sum + semester.subjects.length, 0);
+
     const render = () => {
-      list.replaceChildren(
-        ...items.map((item) => {
-          const li = document.createElement('li');
-          li.textContent = localize(item.name);
-          return li;
+      const open = new Set(Array.from(root.querySelectorAll('details[open]')).map((d) => d.dataset.id));
+      root.replaceChildren(
+        ...semesters.map((semester, index) => {
+          const details = document.createElement('details');
+          details.className = 'acc';
+          details.dataset.id = semester.id;
+          if (open.has(semester.id) || (open.size === 0 && index === semesters.length - 1)) details.open = true;
+
+          const summary = document.createElement('summary');
+          const kicker = document.createElement('p');
+          kicker.className = 'acc__kicker';
+          kicker.textContent = localize(semester.period);
+          const title = document.createElement('h3');
+          title.className = 'acc__title';
+          title.textContent = localize(semester.title);
+          summary.append(kicker, title);
+
+          const body = document.createElement('div');
+          body.className = 'acc__body';
+          if (semester.current) {
+            const note = document.createElement('p');
+            note.className = 'note';
+            note.dataset.i18n = 'study.inProgress';
+            body.append(note);
+          }
+          const list = document.createElement('ul');
+          list.className = 'hearts hearts--cols';
+          semester.subjects.forEach((subject) => {
+            const li = document.createElement('li');
+            li.textContent = localize(subject);
+            if (semester.current) li.className = 'is-current';
+            list.append(li);
+          });
+          body.append(list);
+          details.append(summary, body);
+          return details;
         }),
       );
+      apply(root);
+      if (badge) {
+        badge.textContent = t('study.subjectCount', { n: completed }) || '';
+        badge.hidden = false;
+      }
     };
     render();
     document.addEventListener('langchange', render);

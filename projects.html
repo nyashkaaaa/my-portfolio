@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IS Portfolio | Diana Dzhadrinova</title>
-  <meta name="description" content="Projects of Diana Dzhadrinova: personal and team projects in Information Systems, with technologies and her role in each.">
+  <meta name="description" content="University projects of Diana Dzhadrinova in Information Systems, with technologies, her part in each and links to the code on GitHub.">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffddbd">
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#5a3d33">
+  <link rel="icon" href="assets/img/deco/heart.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
@@ -19,34 +20,68 @@
   <main id="main" tabindex="-1">
     <div class="container">
 
-      <header class="page-head">
-        <h1 data-i18n="projects.title">IS Portfolio</h1>
-        <p class="page-head__lead" data-i18n="projects.lead">Personal and team projects. For team work I name the part I did myself.</p>
-        <nav data-i18n-attr="aria-label:common.onThisPage" aria-label="On this page">
-          <ul class="toc">
-            <li><a href="#projects" data-i18n="projects.listTitle">Projects</a></li>
-            <li><a href="#achievements" data-i18n="projects.achievementsTitle">Achievements</a></li>
-          </ul>
-        </nav>
+      <header class="page-head columns-2">
+        <div>
+          <h1 data-i18n="projects.title">IS Portfolio</h1>
+          <p class="page-head__lead" data-i18n="projects.lead">Projects from my Information Systems courses. Most of them are team projects. Open a project to read about it and find the code.</p>
+          <nav data-i18n-attr="aria-label:common.onThisPage" aria-label="On this page">
+            <ul class="toc">
+              <li><a href="#projects" data-i18n="projects.listTitle">Projects</a></li>
+              <li><a href="#achievements" data-i18n="projects.achievementsTitle">Achievements</a></li>
+            </ul>
+          </nav>
+        </div>
+        <figure class="polaroid polaroid--wide">
+          <button type="button" class="polaroid__open" data-lightbox data-i18n-attr="aria-label:common.enlarge">
+            <img src="assets/img/code.webp" width="1200" height="900" loading="lazy" decoding="async"
+                 alt="Code on a laptop screen" data-i18n-attr="alt:projects.codeAlt">
+          </button>
+          <figcaption data-i18n="projects.codeCaption">Work in progress</figcaption>
+        </figure>
       </header>
 
       <section class="section" id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title" data-i18n="projects.listTitle">Projects</h2>
-        <ol class="project-list" data-projects>
-          <li data-i18n="common.loading">Loading...</li>
-        </ol>
+        <ul class="filters" data-project-filters data-i18n-attr="aria-label:projects.filterLabel" aria-label="Filter projects">
+          <li><button type="button" data-filter="all" aria-pressed="true" data-i18n="projects.filterAll">All</button></li>
+          <li><button type="button" data-filter="web" aria-pressed="false" data-i18n="projects.filterWeb">Web</button></li>
+          <li><button type="button" data-filter="code" aria-pressed="false" data-i18n="projects.filterCode">Programming</button></li>
+          <li><button type="button" data-filter="data" aria-pressed="false" data-i18n="projects.filterData">Data</button></li>
+          <li><button type="button" data-filter="analysis" aria-pressed="false" data-i18n="projects.filterAnalysis">Analysis</button></li>
+        </ul>
+        <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+        <ul class="acc-list" data-projects>
+          <li class="note" data-i18n="common.loading">Loading...</li>
+        </ul>
       </section>
 
       <section class="section" id="achievements" aria-labelledby="achievements-title">
         <h2 id="achievements-title" data-i18n="projects.achievementsTitle">Achievements</h2>
-        <ul class="item-list">
+        <ul class="acc-list">
           <li>
-            <h3 data-i18n="projects.ach1Title">A website in four languages</h3>
-            <p data-i18n="projects.ach1Text">Planned, designed and built this personal website on my own, in English, Kazakh, Russian and French, and published it on free hosting.</p>
+            <details class="acc">
+              <summary><h3 class="acc__title" data-i18n="projects.ach1Title">Anime Tracker web application</h3></summary>
+              <div class="acc__body">
+                <p data-i18n="projects.ach1Text">Built with two teammates for the Web Development course: a full web application with an Angular front end, a Django REST API and a PostgreSQL database.</p>
+              </div>
+            </details>
           </li>
           <li>
-            <h3 data-i18n="projects.ach2Title">Team project presentations</h3>
-            <p data-i18n="projects.ach2Text">Presented my parts of team projects at university: the business objectives and system functions of BeautyStore, and the requirements of the gym booking system.</p>
+            <details class="acc">
+              <summary><h3 class="acc__title" data-i18n="projects.ach2Title">3D modelling project</h3></summary>
+              <div class="acc__body">
+                <p data-i18n="projects.ach2Text">Interior scenes and an animation made in 3ds Max in a team of three for the 3D Modelling course.</p>
+                <p><a class="link-strong" href="3d.html" data-i18n="projects.ach2Link">See the 3D Portfolio</a></p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="acc">
+              <summary><h3 class="acc__title" data-i18n="projects.ach3Title">This website in four languages</h3></summary>
+              <div class="acc__body">
+                <p data-i18n="projects.ach3Text">Planned, designed and built with an AI assistant for the Software Engineering course, in Kazakh, Russian, English and French.</p>
+              </div>
+            </details>
           </li>
         </ul>
       </section>
