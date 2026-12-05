@@ -34,8 +34,7 @@ python3 tools/prepare_media.py /path/to/photos
 It writes WebP files (200 KB or less, all EXIF and GPS data removed) to `assets/img/` and, if ffmpeg is installed,
 the animation as `assets/video/magic-library.mp4` with a poster image. The family photo is not used (privacy, Task #02).
 
-Before publishing, replace `CHANGE-ME@example.com` (email) in `js/layout.js` (the `SITE` object) and in
-`contact.html` and `privacy.html`, and give the sixth 3D render a title in `content/works3d.json`.
+The contact email is set in `js/layout.js` (the `SITE` object) and as fallback text in `contact.html` and `privacy.html`.
 
 ## Music
 

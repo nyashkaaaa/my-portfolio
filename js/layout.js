@@ -23,7 +23,7 @@ export const PAGES = [
  * TODO before deploying: replace every CHANGE-ME value.
  */
 export const SITE = {
-  email: 'CHANGE-ME@example.com',
+  email: 'd_dzhadrinova@kbtu.kz',
   github: 'https://github.com/nyashkaaaa',
   linkedin: 'https://www.linkedin.com/in/diana-dzhadrinova-1425a3372/',
   spotify: 'https://open.spotify.com/playlist/2K6DWdjM3XF2YKMfnjPIhD',
