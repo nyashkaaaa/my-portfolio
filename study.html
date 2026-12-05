@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study | Diana Dzhadrinova</title>
+  <meta name="description" content="Education of Diana Dzhadrinova: Information Systems at Kazakh-British Technical University, completed subjects and future plans.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffddbd">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="study">
+  <div data-slot="header"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+
+      <header class="page-head">
+        <h1 data-i18n="study.title">Study</h1>
+        <p class="page-head__lead" data-i18n="study.lead">What I study, what I have already completed and where I want to go next.</p>
+        <nav data-i18n-attr="aria-label:common.onThisPage" aria-label="On this page">
+          <ul class="toc">
+            <li><a href="#education" data-i18n="study.educationTitle">Education</a></li>
+            <li><a href="#subjects" data-i18n="study.subjectsTitle">Completed subjects</a></li>
+            <li><a href="#plans" data-i18n="study.plansTitle">Future plans</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <section class="section" id="education" aria-labelledby="education-title">
+        <h2 id="education-title" data-i18n="study.educationTitle">Education</h2>
+        <dl class="facts">
+          <dt data-i18n="study.universityLabel">University</dt>
+          <dd data-i18n="study.university">Kazakh-British Technical University (KBTU), Almaty</dd>
+          <dt data-i18n="study.programmeLabel">Programme</dt>
+          <dd data-i18n="study.programme">Information Systems, bachelor's degree</dd>
+          <dt data-i18n="study.yearLabel">Year of study</dt>
+          <dd data-i18n="study.year">3rd year</dd>
+          <dt data-i18n="study.startLabel">Started</dt>
+          <dd data-i18n="study.start">YYYY</dd>
+        </dl>
+        <p data-i18n="study.educationText">Information Systems connects business and IT. We study how companies use data, how to analyse and describe a system before it is built, and how to build it: databases, programming and web development.</p>
+      </section>
+
+      <section class="section" id="subjects" aria-labelledby="subjects-title">
+        <h2 id="subjects-title" data-i18n="study.subjectsTitle">Completed subjects</h2>
+        <p class="section__intro" data-i18n="study.subjectsIntro">Subjects I have already completed. Grades are not published on this site.</p>
+        <ul class="subject-list" data-subjects>
+          <li data-i18n="common.loading">Loading...</li>
+        </ul>
+      </section>
+
+      <section class="section" id="plans" aria-labelledby="plans-title">
+        <h2 id="plans-title" data-i18n="study.plansTitle">Future plans</h2>
+        <ul class="item-list">
+          <li>
+            <h3 data-i18n="study.planStudyTitle">Study</h3>
+            <p data-i18n="study.planStudyText">Finish my bachelor's degree in Information Systems and keep improving my Kazakh and French.</p>
+          </li>
+          <li>
+            <h3 data-i18n="study.planCareerTitle">Career</h3>
+            <p data-i18n="study.planCareerText">Work as a business or systems analyst, or in front-end development, in a team that builds products people use every day.</p>
+          </li>
+          <li>
+            <h3 data-i18n="study.planSkillsTitle">Skills</h3>
+            <p data-i18n="study.planSkillsText">Get better at requirements, UML and databases, and add animated scenes to my 3D portfolio.</p>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <div data-slot="footer"></div>
+</body>
+</html>

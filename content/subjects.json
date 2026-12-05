@@ -1,0 +1,77 @@
+{
+  "_comment": "EXAMPLE LIST, NOT REAL DATA: replace with the subjects you have actually completed (from your transcript). No grades, ever.",
+  "items": [
+    {
+      "id": "s01",
+      "name": {
+        "kk": "Бағдарламалауға кіріспе",
+        "ru": "Введение в программирование",
+        "en": "Introduction to Programming",
+        "fr": "Introduction à la programmation"
+      }
+    },
+    {
+      "id": "s02",
+      "name": {
+        "kk": "Объектіге бағытталған бағдарламалау",
+        "ru": "Объектно-ориентированное программирование",
+        "en": "Object-Oriented Programming",
+        "fr": "Programmation orientée objet"
+      }
+    },
+    {
+      "id": "s03",
+      "name": {
+        "kk": "Дискретті математика",
+        "ru": "Дискретная математика",
+        "en": "Discrete Mathematics",
+        "fr": "Mathématiques discrètes"
+      }
+    },
+    {
+      "id": "s04",
+      "name": {
+        "kk": "Математикалық талдау",
+        "ru": "Математический анализ",
+        "en": "Calculus",
+        "fr": "Analyse mathématique"
+      }
+    },
+    {
+      "id": "s05",
+      "name": {
+        "kk": "Дерекқор жүйелері",
+        "ru": "Системы баз данных",
+        "en": "Database Systems",
+        "fr": "Systèmes de bases de données"
+      }
+    },
+    {
+      "id": "s06",
+      "name": {
+        "kk": "Веб-әзірлеу",
+        "ru": "Веб-разработка",
+        "en": "Web Development",
+        "fr": "Développement web"
+      }
+    },
+    {
+      "id": "s07",
+      "name": {
+        "kk": "Ақпараттық жүйелер негіздері",
+        "ru": "Основы информационных систем",
+        "en": "Fundamentals of Information Systems",
+        "fr": "Fondements des systèmes d’information"
+      }
+    },
+    {
+      "id": "s08",
+      "name": {
+        "kk": "Статистика",
+        "ru": "Статистика",
+        "en": "Statistics",
+        "fr": "Statistiques"
+      }
+    }
+  ]
+}

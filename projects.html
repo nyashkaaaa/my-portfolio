@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IS Portfolio | Diana Dzhadrinova</title>
+  <meta name="description" content="Projects of Diana Dzhadrinova: personal and team projects in Information Systems, with technologies and her role in each.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffddbd">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="projects">
+  <div data-slot="header"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+
+      <header class="page-head">
+        <h1 data-i18n="projects.title">IS Portfolio</h1>
+        <p class="page-head__lead" data-i18n="projects.lead">Personal and team projects. For team work I name the part I did myself.</p>
+        <nav data-i18n-attr="aria-label:common.onThisPage" aria-label="On this page">
+          <ul class="toc">
+            <li><a href="#projects" data-i18n="projects.listTitle">Projects</a></li>
+            <li><a href="#achievements" data-i18n="projects.achievementsTitle">Achievements</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title" data-i18n="projects.listTitle">Projects</h2>
+        <ol class="project-list" data-projects>
+          <li data-i18n="common.loading">Loading...</li>
+        </ol>
+      </section>
+
+      <section class="section" id="achievements" aria-labelledby="achievements-title">
+        <h2 id="achievements-title" data-i18n="projects.achievementsTitle">Achievements</h2>
+        <ul class="item-list">
+          <li>
+            <h3 data-i18n="projects.ach1Title">A website in four languages</h3>
+            <p data-i18n="projects.ach1Text">Planned, designed and built this personal website on my own, in English, Kazakh, Russian and French, and published it on free hosting.</p>
+          </li>
+          <li>
+            <h3 data-i18n="projects.ach2Title">Team project presentations</h3>
+            <p data-i18n="projects.ach2Text">Presented my parts of team projects at university: the business objectives and system functions of BeautyStore, and the requirements of the gym booking system.</p>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <div data-slot="footer"></div>
+</body>
+</html>

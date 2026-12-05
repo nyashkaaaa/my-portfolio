@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hobbies and interests | Diana Dzhadrinova</title>
+  <meta name="description" content="Hobbies and interests of Diana Dzhadrinova: gym, cello, 3D modelling, manga and manhwa, anime, k-pop and video games.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffddbd">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="hobbies">
+  <div data-slot="header"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+
+      <header class="page-head">
+        <h1 data-i18n="hobbies.title">Hobbies and interests</h1>
+        <p class="page-head__lead" data-i18n="hobbies.lead">What I do when I am not studying.</p>
+        <nav data-i18n-attr="aria-label:common.onThisPage" aria-label="On this page">
+          <ul class="toc">
+            <li><a href="#hobbies" data-i18n="hobbies.hobbiesTitle">Hobbies</a></li>
+            <li><a href="#interests" data-i18n="hobbies.interestsTitle">Interests</a></li>
+            <li><a href="#activities" data-i18n="hobbies.activitiesTitle">Activities</a></li>
+            <li><a href="#photos" data-i18n="hobbies.photosTitle">Photos</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <section class="section" id="hobbies" aria-labelledby="hobbies-title">
+        <h2 id="hobbies-title" data-i18n="hobbies.hobbiesTitle">Hobbies</h2>
+        <ul class="item-list">
+          <li>
+            <h3 data-i18n="hobbies.gymTitle">Gym</h3>
+            <p data-i18n="hobbies.gymText">Regular training keeps me focused and gives me energy for long study days.</p>
+          </li>
+          <li>
+            <h3 data-i18n="hobbies.celloTitle">Cello</h3>
+            <p data-i18n="hobbies.celloText">I play the cello. Practising an instrument taught me patience and attention to detail.</p>
+          </li>
+          <li>
+            <h3 data-i18n="hobbies.modellingTitle">3D modelling</h3>
+            <p data-i18n="hobbies.modellingText">I model and render interiors in 3ds Max. My scenes are on the 3D Portfolio page.</p>
+            <p><a href="3d.html" data-i18n="hobbies.modellingLink">See my 3D works</a></p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="interests" aria-labelledby="interests-title">
+        <h2 id="interests-title" data-i18n="hobbies.interestsTitle">Interests</h2>
+        <ul class="item-list">
+          <li>
+            <h3 data-i18n="hobbies.mangaTitle">Manga and manhwa</h3>
+            <p data-i18n="hobbies.mangaText">I read Japanese manga and Korean manhwa, especially for the art and the long stories.</p>
+          </li>
+          <li>
+            <h3 data-i18n="hobbies.animeTitle">Anime</h3>
+            <p data-i18n="hobbies.animeText">I watch anime and keep track of what I have seen. That is where my AnimeTracker project came from.</p>
+          </li>
+          <li>
+            <h3 data-i18n="hobbies.kpopTitle">K-pop</h3>
+            <p data-i18n="hobbies.kpopText">K-pop is what I listen to most while studying and modelling.</p>
+            <p><a href="contact.html" data-site-link="spotify" target="_blank" rel="noopener" data-i18n="hobbies.spotifyLink">My playlist on Spotify (opens in a new tab)</a></p>
+          </li>
+          <li>
+            <h3 data-i18n="hobbies.gamesTitle">Video games</h3>
+            <p data-i18n="hobbies.gamesText">I play video games to relax, and I like to notice how their worlds and interiors are designed.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="activities" aria-labelledby="activities-title">
+        <h2 id="activities-title" data-i18n="hobbies.activitiesTitle">Activities</h2>
+        <ul class="item-list">
+          <li>
+            <h3 data-i18n="hobbies.languagesTitle">Learning languages</h3>
+            <p data-i18n="hobbies.languagesText">I am learning Kazakh and French. Translating this site was part of the practice.</p>
+          </li>
+          <li>
+            <h3 data-i18n="hobbies.teamTitle">Team projects</h3>
+            <p data-i18n="hobbies.teamText">At university I often work in teams of four or five, where I take the analysis and requirements part.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="photos" aria-labelledby="photos-title">
+        <h2 id="photos-title" data-i18n="hobbies.photosTitle">Photos</h2>
+        <div data-gallery="photos" data-label-key="hobbies.galleryLabel">
+          <p class="note" data-i18n="common.loading">Loading...</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div data-slot="footer"></div>
+</body>
+</html>

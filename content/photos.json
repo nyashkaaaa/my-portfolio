@@ -1,0 +1,89 @@
+{
+  "_comment": "Gallery on hobbies.html. Photos by Mariya Mamedova are used with her permission. The family photo (IMG-05) is left out on purpose (privacy assessment). credit.type: \"photo\" shows \"Photo: name\", \"family\" shows \"Family photo\". Remove EXIF/GPS before uploading.",
+  "items": [
+    {
+      "id": "img-02",
+      "src": "assets/img/cello.webp",
+      "thumb": "assets/img/cello-thumb.webp",
+      "width": 1200,
+      "height": 1600,
+      "title": {
+        "kk": "Виолончельде ойнап отырмын",
+        "ru": "Играю на виолончели",
+        "en": "Playing the cello",
+        "fr": "En train de jouer du violoncelle"
+      },
+      "credit": {
+        "type": "photo",
+        "name": {
+          "kk": "Мария Мамедова",
+          "ru": "Мария Мамедова",
+          "en": "Mariya Mamedova",
+          "fr": "Mariya Mamedova"
+        }
+      },
+      "alt": {
+        "kk": "Диана виолончельде ойнап отыр",
+        "ru": "Диана играет на виолончели",
+        "en": "Diana playing the cello",
+        "fr": "Diana joue du violoncelle"
+      }
+    },
+    {
+      "id": "img-03",
+      "src": "assets/img/me1.webp",
+      "thumb": "assets/img/me1-thumb.webp",
+      "width": 1200,
+      "height": 1600,
+      "title": {
+        "kk": "ҚБТУ ғимаратының алдында",
+        "ru": "У здания КБТУ",
+        "en": "At KBTU",
+        "fr": "Devant la KBTU"
+      },
+      "credit": {
+        "type": "photo",
+        "name": {
+          "kk": "Мария Мамедова",
+          "ru": "Мария Мамедова",
+          "en": "Mariya Mamedova",
+          "fr": "Mariya Mamedova"
+        }
+      },
+      "alt": {
+        "kk": "Диана ҚБТУ ғимаратының алдында",
+        "ru": "Диана у здания КБТУ",
+        "en": "Diana in front of the KBTU building",
+        "fr": "Diana devant le bâtiment de la KBTU"
+      }
+    },
+    {
+      "id": "img-04",
+      "src": "assets/img/me2.webp",
+      "thumb": "assets/img/me2-thumb.webp",
+      "width": 1200,
+      "height": 1600,
+      "title": {
+        "kk": "Күзгі кеш",
+        "ru": "Осенний вечер",
+        "en": "Autumn evening",
+        "fr": "Soir d’automne"
+      },
+      "credit": {
+        "type": "photo",
+        "name": {
+          "kk": "Мария Мамедова",
+          "ru": "Мария Мамедова",
+          "en": "Mariya Mamedova",
+          "fr": "Mariya Mamedova"
+        }
+      },
+      "alt": {
+        "kk": "Диана күзгі кеште далада",
+        "ru": "Диана на улице осенним вечером",
+        "en": "Diana outdoors on an autumn evening",
+        "fr": "Diana dehors un soir d’automne"
+      }
+    }
+  ]
+}

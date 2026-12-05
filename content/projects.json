@@ -1,0 +1,175 @@
+{
+  "_comment": "Projects on projects.html. The repository link is shown ONLY when \"public\" is true and \"repoUrl\" is an https address. Set public to true only after checking the repository is public and has no secrets. TODO: check stack and descriptions.",
+  "items": [
+    {
+      "id": "anime-tracker",
+      "title": {
+        "kk": "AnimeTracker",
+        "ru": "AnimeTracker",
+        "en": "AnimeTracker",
+        "fr": "AnimeTracker"
+      },
+      "type": {
+        "kk": "Жеке жоба",
+        "ru": "Личный проект",
+        "en": "Personal project",
+        "fr": "Projet personnel"
+      },
+      "description": {
+        "kk": "Көрген және көргім келетін аниме тізімін жүргізуге арналған сайт.",
+        "ru": "Сайт для списка аниме, которые я посмотрела и хочу посмотреть.",
+        "en": "A website for keeping a list of anime I have watched and want to watch.",
+        "fr": "Un site pour tenir la liste des anime que j’ai vus et que je veux voir."
+      },
+      "role": {
+        "kk": "Барлығы: идея, дизайн және код",
+        "ru": "Всё: идея, дизайн и код",
+        "en": "Everything: idea, design and code",
+        "fr": "Tout : idée, design et code"
+      },
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "repoUrl": "https://github.com/nyashkaaaa/AnimeTracker",
+      "public": false
+    },
+    {
+      "id": "personal-website",
+      "title": {
+        "kk": "Жеке сайт",
+        "ru": "Личный сайт",
+        "en": "Personal website",
+        "fr": "Site personnel"
+      },
+      "type": {
+        "kk": "Жеке жоба, TSIS #01",
+        "ru": "Личный проект, TSIS #01",
+        "en": "Personal project, TSIS #01",
+        "fr": "Projet personnel, TSIS #01"
+      },
+      "description": {
+        "kk": "Осы сайт: төрт тілдегі алты бет, фото және 3D галерея, музыка ойнатқышы, фреймворксыз және бақылаусыз.",
+        "ru": "Этот сайт: шесть страниц на четырёх языках, фото- и 3D-галерея и музыкальный плеер, без фреймворков и отслеживания.",
+        "en": "This site: six pages in four languages, a photo and 3D gallery and a music player, without frameworks or tracking.",
+        "fr": "Ce site : six pages en quatre langues, une galerie photo et 3D et un lecteur de musique, sans framework ni suivi."
+      },
+      "role": {
+        "kk": "Талаптар, дизайн, код және жариялау",
+        "ru": "Требования, дизайн, код и публикация",
+        "en": "Requirements, design, code and deployment",
+        "fr": "Exigences, design, code et mise en ligne"
+      },
+      "stack": [
+        "HTML5",
+        "CSS",
+        "JavaScript",
+        "JSON",
+        "Apache"
+      ],
+      "repoUrl": null,
+      "public": false
+    },
+    {
+      "id": "recipe-book",
+      "title": {
+        "kk": "Рецепттер кітабы",
+        "ru": "Книга рецептов",
+        "en": "Recipe book",
+        "fr": "Livre de recettes"
+      },
+      "type": {
+        "kk": "Оқу жобасы",
+        "ru": "Учебный проект",
+        "en": "Learning project",
+        "fr": "Projet d’apprentissage"
+      },
+      "description": {
+        "kk": "Рецепттерді сақтауға арналған Angular қосымшасы. Оны компоненттерді, сигналдарды және TypeScript-ті үйрену үшін жасап жатырмын.",
+        "ru": "Приложение на Angular для хранения рецептов, которое я делаю, чтобы изучить компоненты, сигналы и TypeScript.",
+        "en": "An Angular application for saving recipes, which I build to learn components, signals and TypeScript.",
+        "fr": "Une application Angular pour enregistrer des recettes, que je construis pour apprendre les composants, les signals et TypeScript."
+      },
+      "role": {
+        "kk": "Барлығы: дизайн және код",
+        "ru": "Всё: дизайн и код",
+        "en": "Everything: design and code",
+        "fr": "Tout : design et code"
+      },
+      "stack": [
+        "Angular",
+        "TypeScript"
+      ],
+      "repoUrl": null,
+      "public": false
+    },
+    {
+      "id": "gym-booking",
+      "title": {
+        "kk": "Спортзал сабақтарына жазылу жүйесі",
+        "ru": "Система записи на занятия в спортзале",
+        "en": "Gym class booking system",
+        "fr": "Système de réservation de cours de sport"
+      },
+      "type": {
+        "kk": "Командалық семестрлік жоба",
+        "ru": "Командный семестровый проект",
+        "en": "Team semester project",
+        "fr": "Projet d’équipe semestriel"
+      },
+      "description": {
+        "kk": "Спортзал мүшелері сабақ кестесін көріп, орын брондай алатын жүйе.",
+        "ru": "Система, в которой посетители спортзала видят расписание занятий и записываются на них.",
+        "en": "A system where gym members can see the class schedule and book a place.",
+        "fr": "Un système où les membres d’une salle de sport voient le planning des cours et réservent une place."
+      },
+      "role": {
+        "kk": "Жүйелік талдау және талаптар",
+        "ru": "Системный анализ и требования",
+        "en": "System analysis and requirements",
+        "fr": "Analyse système et exigences"
+      },
+      "stack": [
+        "UML",
+        "Requirements specification"
+      ],
+      "repoUrl": null,
+      "public": false
+    },
+    {
+      "id": "beautystore",
+      "title": {
+        "kk": "BeautyStore",
+        "ru": "BeautyStore",
+        "en": "BeautyStore",
+        "fr": "BeautyStore"
+      },
+      "type": {
+        "kk": "Командалық жоба (5 адам), Customer Information and E-commerce Systems",
+        "ru": "Командный проект (5 человек), Customer Information and E-commerce Systems",
+        "en": "Team project (5 people), Customer Information and E-commerce Systems",
+        "fr": "Projet d’équipe (5 personnes), Customer Information and E-commerce Systems"
+      },
+      "description": {
+        "kk": "Мыңдаған клиенті бар онлайн косметика дүкені сатып алулар мен тауар қаралымы туралы деректерін пайдаланбаған. Біз мәселені талдап, жекелендіру мен KPI бар электрондық коммерция шешімін ұсындық.",
+        "ru": "Интернет-магазин косметики с тысячами клиентов не использовал данные о покупках и просмотрах товаров. Мы проанализировали проблему и предложили e-commerce-решение с персонализацией и KPI.",
+        "en": "An online cosmetics store with thousands of customers did not use its data on purchases and product views. We analysed the problem and proposed an e-commerce solution with personalisation and KPIs.",
+        "fr": "Une boutique de cosmétiques en ligne avec des milliers de clients n’utilisait pas ses données d’achats et de consultations. Nous avons analysé le problème et proposé une solution e-commerce avec personnalisation et KPI."
+      },
+      "role": {
+        "kk": "Бизнес-мақсаттар және жүйе функционалы",
+        "ru": "Бизнес-цели и функциональность системы",
+        "en": "Business objectives and system functionality",
+        "fr": "Objectifs métier et fonctionnalités du système"
+      },
+      "stack": [
+        "Business analysis",
+        "E-commerce",
+        "KPI"
+      ],
+      "repoUrl": null,
+      "public": false
+    }
+  ]
+}

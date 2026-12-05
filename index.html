@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diana Dzhadrinova | About me</title>
+  <meta name="description" content="Diana Dzhadrinova, Information Systems student at KBTU in Almaty: about me, studies, projects, 3D works and hobbies.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffddbd">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="home">
+  <div data-slot="header"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+
+      <section class="hero" aria-labelledby="intro-title">
+        <div class="hero__text">
+          <h1 class="hero__name" id="intro-title">
+            <span data-i18n="home.nameFirst">Diana</span>
+            <span data-i18n="home.nameLast">Dzhadrinova</span>
+          </h1>
+          <p class="hero__intro" data-i18n="home.intro">I am a third-year Information Systems student at Kazakh-British Technical University in Almaty. I like turning ideas into clear requirements and simple, useful websites, and in my free time I build 3D scenes. Here you can see my studies, projects, 3D works and hobbies.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="assets/cv/Diana-Dzhadrinova-CV.pdf" data-site-link="cv" download data-i18n="common.downloadCv">Download CV</a>
+            <a class="link-strong" href="contact.html" data-i18n="home.contactMe">Contact me</a>
+          </div>
+        </div>
+        <figure class="hero__photo">
+          <img src="assets/img/me.webp" width="760" height="760" fetchpriority="high" decoding="async"
+               alt="Diana Dzhadrinova, portrait photo" data-i18n-attr="alt:home.photoAlt">
+        </figure>
+      </section>
+
+      <section class="section" aria-labelledby="about-title">
+        <h2 id="about-title" data-i18n="home.aboutTitle">About me</h2>
+        <div class="columns-2">
+          <p data-i18n="home.about1">At university I learn how information systems support a business, from analysis and requirements to databases and web development. In team projects I usually take the analysis part: I find out what the system has to do and write it down as clear requirements and functions.</p>
+          <p data-i18n="home.about2">Outside of study I go to the gym, play the cello and model 3D interiors. I speak English and Russian and I am learning Kazakh and French, so this site is available in all four languages.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sections-title">
+        <h2 id="sections-title" data-i18n="home.sectionsTitle">Sections</h2>
+        <ol class="page-rows">
+          <li>
+            <a class="page-row" href="study.html">
+              <span class="page-row__num" aria-hidden="true">01</span>
+              <span class="page-row__title" data-i18n="nav.study">Study</span>
+              <span class="page-row__text" data-i18n="home.rowStudy">Education at KBTU, completed subjects and future plans.</span>
+              <span class="page-row__open" aria-hidden="true" data-i18n="home.open">Open</span>
+            </a>
+          </li>
+          <li>
+            <a class="page-row" href="projects.html">
+              <span class="page-row__num" aria-hidden="true">02</span>
+              <span class="page-row__title" data-i18n="nav.projects">IS Portfolio</span>
+              <span class="page-row__text" data-i18n="home.rowProjects">University and personal projects, with my role in each one.</span>
+              <span class="page-row__open" aria-hidden="true" data-i18n="home.open">Open</span>
+            </a>
+          </li>
+          <li>
+            <a class="page-row" href="3d.html">
+              <span class="page-row__num" aria-hidden="true">03</span>
+              <span class="page-row__title" data-i18n="nav.works3d">3D Portfolio</span>
+              <span class="page-row__text" data-i18n="home.rowWorks3d">Interior scenes and the Magic library animation.</span>
+              <span class="page-row__open" aria-hidden="true" data-i18n="home.open">Open</span>
+            </a>
+          </li>
+          <li>
+            <a class="page-row" href="hobbies.html">
+              <span class="page-row__num" aria-hidden="true">04</span>
+              <span class="page-row__title" data-i18n="nav.hobbies">Hobbies</span>
+              <span class="page-row__text" data-i18n="home.rowHobbies">Gym, cello, 3D modelling and what I read, watch and play.</span>
+              <span class="page-row__open" aria-hidden="true" data-i18n="home.open">Open</span>
+            </a>
+          </li>
+          <li>
+            <a class="page-row" href="contact.html">
+              <span class="page-row__num" aria-hidden="true">05</span>
+              <span class="page-row__title" data-i18n="nav.contact">Contact</span>
+              <span class="page-row__text" data-i18n="home.rowContact">Email, GitHub, LinkedIn and my CV.</span>
+              <span class="page-row__open" aria-hidden="true" data-i18n="home.open">Open</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+
+    </div>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <!-- Welcome screen (FR-01): shown by js/welcome.js on the first visit only. -->
+  <div class="welcome" data-welcome role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+    <h2 class="visually-hidden" id="welcome-title" data-i18n="welcome.title">Choose a language</h2>
+    <p class="welcome__greeting" aria-hidden="true" data-welcome-word><span class="welcome__word" lang="en" data-i18n="welcome.hello.en">Hello</span></p>
+    <p class="welcome__all" aria-hidden="true" data-i18n="welcome.all">Hello · Сәлем · Привет · Bonjour</p>
+    <ul class="welcome__choices">
+      <li><button type="button" class="btn welcome__btn" data-welcome-lang="kk" lang="kk" data-i18n="lang.kk.native">Қазақша</button></li>
+      <li><button type="button" class="btn welcome__btn" data-welcome-lang="ru" lang="ru" data-i18n="lang.ru.native">Русский</button></li>
+      <li><button type="button" class="btn welcome__btn" data-welcome-lang="en" lang="en" data-i18n="lang.en.native">English</button></li>
+      <li><button type="button" class="btn welcome__btn" data-welcome-lang="fr" lang="fr" data-i18n="lang.fr.native">Français</button></li>
+    </ul>
+  </div>
+</body>
+</html>

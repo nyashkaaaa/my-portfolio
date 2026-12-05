@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Portfolio | Diana Dzhadrinova</title>
+  <meta name="description" content="3D scenes by Diana Dzhadrinova: living room, bathroom, Magic library and a Japanese house with a garden, plus the Magic library animation.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffddbd">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="works3d">
+  <div data-slot="header"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+
+      <header class="page-head">
+        <h1 data-i18n="works3d.title">3D Portfolio</h1>
+        <p class="page-head__lead" data-i18n="works3d.lead">Interior scenes I modelled, lit and rendered myself. Use the buttons, the arrow keys or swipe to look through them.</p>
+        <nav data-i18n-attr="aria-label:common.onThisPage" aria-label="On this page">
+          <ul class="toc">
+            <li><a href="#gallery" data-i18n="works3d.galleryTitle">Gallery</a></li>
+            <li><a href="#animation" data-i18n="works3d.animationTitle">Magic library: animation</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <section class="section" id="gallery" aria-labelledby="gallery-title">
+        <h2 id="gallery-title" data-i18n="works3d.galleryTitle">Gallery</h2>
+        <div data-gallery="works3d" data-label-key="works3d.galleryLabel" data-thumbs-key="works3d.allWorks">
+          <p class="note" data-i18n="common.loading">Loading...</p>
+        </div>
+      </section>
+
+      <section class="section" id="animation" aria-labelledby="animation-title">
+        <h2 id="animation-title" data-i18n="works3d.animationTitle">Magic library: animation</h2>
+        <div class="video-block">
+          <video controls muted playsinline preload="none" width="1280" height="720"
+                 poster="assets/video/magic-library-poster.webp"
+                 aria-describedby="animation-text"
+                 data-i18n-attr="aria-label:works3d.videoLabel" aria-label="Magic library, 3D animation">
+            <source src="assets/video/magic-library.mp4" type="video/mp4">
+            <p data-i18n="works3d.videoFallback">Your browser cannot play this video.</p>
+          </video>
+          <div>
+            <p id="animation-text" data-i18n="works3d.animationText">A short animation of my Magic library scene. The video does not start by itself and is muted at first: press Play to watch it.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div data-slot="footer"></div>
+</body>
+</html>

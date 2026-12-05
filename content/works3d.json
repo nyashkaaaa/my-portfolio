@@ -1,0 +1,165 @@
+{
+  "_comment": "Gallery on 3d.html. Images: WebP, 200 KB or less, EXIF removed. thumb: small version (about 480 px wide). software: null hides the row. TODO: check alt texts and software for each work.",
+  "items": [
+    {
+      "id": "3d-01",
+      "src": "assets/img/3d-living-room.webp",
+      "thumb": "assets/img/3d-living-room-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "title": {
+        "kk": "Қонақ бөлмесі",
+        "ru": "Гостиная",
+        "en": "Living room",
+        "fr": "Salon"
+      },
+      "subtitle": {
+        "kk": "3D сахна",
+        "ru": "3D-сцена",
+        "en": "3D scene",
+        "fr": "Scène 3D"
+      },
+      "description": {
+        "kk": "Интерьер сахнасы: модельдеу, материалдар, жарық және соңғы рендер.",
+        "ru": "Интерьерная сцена: моделирование, материалы, свет и финальный рендер.",
+        "en": "Interior scene: modelling, materials, lighting and final render.",
+        "fr": "Scène d’intérieur : modélisation, matériaux, éclairage et rendu final."
+      },
+      "software": "Blender",
+      "alt": {
+        "kk": "Қонақ бөлмесі интерьерінің 3D рендері",
+        "ru": "3D-рендер интерьера гостиной",
+        "en": "3D render of a living room interior",
+        "fr": "Rendu 3D de l’intérieur d’un salon"
+      }
+    },
+    {
+      "id": "3d-02",
+      "src": "assets/img/3d-bathroom.webp",
+      "thumb": "assets/img/3d-bathroom-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "title": {
+        "kk": "Жуынатын бөлме",
+        "ru": "Ванная комната",
+        "en": "Bathroom",
+        "fr": "Salle de bain"
+      },
+      "subtitle": {
+        "kk": "3D сахна",
+        "ru": "3D-сцена",
+        "en": "3D scene",
+        "fr": "Scène 3D"
+      },
+      "description": {
+        "kk": "Интерьер сахнасы: модельдеу, материалдар, жарық және соңғы рендер.",
+        "ru": "Интерьерная сцена: моделирование, материалы, свет и финальный рендер.",
+        "en": "Interior scene: modelling, materials, lighting and final render.",
+        "fr": "Scène d’intérieur : modélisation, matériaux, éclairage et rendu final."
+      },
+      "software": null,
+      "alt": {
+        "kk": "Жуынатын бөлме интерьерінің 3D рендері",
+        "ru": "3D-рендер интерьера ванной комнаты",
+        "en": "3D render of a bathroom interior",
+        "fr": "Rendu 3D de l’intérieur d’une salle de bain"
+      }
+    },
+    {
+      "id": "3d-03",
+      "src": "assets/img/3d-magic-library.webp",
+      "thumb": "assets/img/3d-magic-library-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "title": {
+        "kk": "Сиқырлы кітапхана",
+        "ru": "Магическая библиотека",
+        "en": "Magic library",
+        "fr": "Bibliothèque magique"
+      },
+      "subtitle": {
+        "kk": "3D сахна және анимация",
+        "ru": "3D-сцена и анимация",
+        "en": "3D scene and animation",
+        "fr": "Scène 3D et animation"
+      },
+      "description": {
+        "kk": "Қиял-ғажайып кітапхана сахнасы. Осы сахнаның анимациясы беттің төменгі жағында.",
+        "ru": "Сказочная библиотека. Анимация этой сцены находится ниже на странице.",
+        "en": "A fantasy library scene. The animation of this scene is further down the page.",
+        "fr": "Une bibliothèque imaginaire. L’animation de cette scène se trouve plus bas sur la page."
+      },
+      "software": null,
+      "alt": {
+        "kk": "Биік кітап сөрелері бар сиқырлы кітапхананың 3D рендері",
+        "ru": "3D-рендер магической библиотеки с высокими книжными полками",
+        "en": "3D render of a magic library with tall bookshelves",
+        "fr": "Rendu 3D d’une bibliothèque magique aux hautes étagères"
+      }
+    },
+    {
+      "id": "3d-04",
+      "src": "assets/img/3d-japanese-house-1.webp",
+      "thumb": "assets/img/3d-japanese-house-1-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "title": {
+        "kk": "Бақшасы бар жапон үйі",
+        "ru": "Японский дом с садом",
+        "en": "Japanese house with garden",
+        "fr": "Maison japonaise avec jardin"
+      },
+      "subtitle": {
+        "kk": "3D сахна",
+        "ru": "3D-сцена",
+        "en": "3D scene",
+        "fr": "Scène 3D"
+      },
+      "description": {
+        "kk": "Интерьер сахнасы: модельдеу, материалдар, жарық және соңғы рендер.",
+        "ru": "Интерьерная сцена: моделирование, материалы, свет и финальный рендер.",
+        "en": "Interior scene: modelling, materials, lighting and final render.",
+        "fr": "Scène d’intérieur : modélisation, matériaux, éclairage et rendu final."
+      },
+      "software": null,
+      "alt": {
+        "kk": "Бақшасы бар жапон үйінің 3D рендері, бірінші көрініс",
+        "ru": "3D-рендер японского дома с садом, первый ракурс",
+        "en": "3D render of a Japanese house with a garden, first view",
+        "fr": "Rendu 3D d’une maison japonaise avec jardin, première vue"
+      }
+    },
+    {
+      "id": "3d-05",
+      "src": "assets/img/3d-japanese-house-2.webp",
+      "thumb": "assets/img/3d-japanese-house-2-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "title": {
+        "kk": "Бақшасы бар жапон үйі",
+        "ru": "Японский дом с садом",
+        "en": "Japanese house with garden",
+        "fr": "Maison japonaise avec jardin"
+      },
+      "subtitle": {
+        "kk": "3D сахна",
+        "ru": "3D-сцена",
+        "en": "3D scene",
+        "fr": "Scène 3D"
+      },
+      "description": {
+        "kk": "Интерьер сахнасы: модельдеу, материалдар, жарық және соңғы рендер.",
+        "ru": "Интерьерная сцена: моделирование, материалы, свет и финальный рендер.",
+        "en": "Interior scene: modelling, materials, lighting and final render.",
+        "fr": "Scène d’intérieur : modélisation, matériaux, éclairage et rendu final."
+      },
+      "software": null,
+      "alt": {
+        "kk": "Бақшасы бар жапон үйінің 3D рендері, екінші көрініс",
+        "ru": "3D-рендер японского дома с садом, второй ракурс",
+        "en": "3D render of a Japanese house with a garden, second view",
+        "fr": "Rendu 3D d’une maison japonaise avec jardin, seconde vue"
+      }
+    }
+  ]
+}

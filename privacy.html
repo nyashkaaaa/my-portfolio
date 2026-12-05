@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy | Diana Dzhadrinova</title>
+  <meta name="description" content="Privacy statement: this site keeps only your language and music settings in your own browser and uses no tracking.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffddbd">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="privacy">
+  <div data-slot="header"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+
+      <header class="page-head">
+        <h1 data-i18n="privacy.title">Privacy</h1>
+        <p class="page-head__lead" data-i18n="privacy.lead">This site does not collect information about you. It only remembers two settings, and it keeps them in your own browser.</p>
+      </header>
+
+      <section class="section" aria-labelledby="stored-title">
+        <h2 id="stored-title" data-i18n="privacy.storedTitle">What the site stores</h2>
+        <ul class="item-list">
+          <li>
+            <h3 data-i18n="privacy.langTitle">Your language</h3>
+            <p data-i18n="privacy.langText">Saved in your browser's local storage under the name "lang", so the welcome screen is not shown again and pages open in your language.</p>
+          </li>
+          <li>
+            <h3 data-i18n="privacy.musicTitle">Your music settings</h3>
+            <p data-i18n="privacy.musicText">Saved in local storage under the name "music": whether music is playing, the volume and mute. The playback position is kept in session storage only until you close the tab.</p>
+          </li>
+        </ul>
+        <p data-i18n="privacy.storedNote">This data never leaves your device and I cannot see it. To delete it, clear the site data for this address in your browser settings.</p>
+      </section>
+
+      <section class="section" aria-labelledby="not-title">
+        <h2 id="not-title" data-i18n="privacy.notTitle">What the site does not do</h2>
+        <ul class="item-list">
+          <li>
+            <h3 data-i18n="privacy.noTrackingTitle">No tracking</h3>
+            <p data-i18n="privacy.noTrackingText">No analytics, no advertising, no tracking pixels and no cookies set by this site.</p>
+          </li>
+          <li>
+            <h3 data-i18n="privacy.noThirdTitle">Nothing from other services</h3>
+            <p data-i18n="privacy.noThirdText">Fonts, music and images are stored on this site. There are no embedded players or widgets. GitHub, LinkedIn and Spotify open only when you click their links, and then their own privacy rules apply.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="hosting-title">
+        <h2 id="hosting-title" data-i18n="privacy.hostingTitle">Hosting</h2>
+        <p data-i18n="privacy.hostingText">The site is hosted by InfinityFree. Like any web server, it may keep technical logs, and it may set a short security cookie to check that a visitor is not a bot. I do not use this data.</p>
+      </section>
+
+      <section class="section" aria-labelledby="privacy-contact-title">
+        <h2 id="privacy-contact-title" data-i18n="privacy.contactTitle">Questions</h2>
+        <p data-i18n="privacy.contactText">If you have a question about privacy on this site, write to me by email.</p>
+        <p><a class="link-strong" href="contact.html" data-site-link="email" data-site-text>CHANGE-ME@example.com</a></p>
+        <p class="note" data-i18n="privacy.updated">Last updated: December 2026.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <div data-slot="footer"></div>
+</body>
+</html>
