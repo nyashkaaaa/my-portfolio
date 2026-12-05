@@ -1,0 +1,30 @@
+%%{init: {'theme':'neutral', 'flowchart': {'curve':'linear'}}}%%
+flowchart TB
+    WEL["Welcome screen<br/><i>first visit only:<br/>Hello / Сәлем / Привет / Bonjour,<br/>4 language buttons</i>"]
+    WEL --> HOME
+
+    HOME["Home / About me<br/>index.html<br/><i>name, photo, intro, about, CV</i>"]
+
+    HOME --> STUDY["Study<br/>study.html<br/><i>Education, Completed subjects,<br/>Future plans</i>"]
+    HOME --> IS["IS Portfolio<br/>projects.html<br/><i>Projects, Achievements</i>"]
+    HOME --> D3["3D Portfolio<br/>3d.html<br/><i>render gallery, animation video</i>"]
+    HOME --> HOB["Hobbies &amp; Interests<br/>hobbies.html<br/><i>Hobbies, Interests, Activities,<br/>photo gallery</i>"]
+    HOME --> CON["Contact<br/>contact.html<br/><i>email, GitHub, LinkedIn, CV,<br/>form (optional, FR-13)</i>"]
+
+    IS --> GH(["GitHub repositories<br/>(external)"])
+    HOB --> SP(["Spotify playlist<br/>(external link)"])
+    CON --> LI(["LinkedIn<br/>(external)"])
+
+    subgraph GLOBAL["On every page"]
+        direction LR
+        NAV["Header: 6 links"]
+        LANG["Language switcher<br/>KZ · RU · EN · FR"]
+        MUS["Music player<br/>play, volume, mute"]
+        FOOT["Footer: Privacy link,<br/>photo and music credits"]
+    end
+    PRIV["Privacy<br/>privacy.html"]
+    E404["404 page<br/>404.html"]
+    NAV ~~~ LANG ~~~ MUS ~~~ FOOT
+    FOOT -.-> PRIV
+    GLOBAL ~~~ WEL
+    E404 ~~~ WEL

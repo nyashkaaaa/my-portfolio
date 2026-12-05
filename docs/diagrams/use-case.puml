@@ -1,0 +1,45 @@
+@startuml use-case
+' Optional extra diagram. Render at https://www.plantuml.com/plantuml or with the PlantUML plugin in VS Code.
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Visitor\n(recruiter, professor, student)" as Visitor
+actor "Owner\n(Diana)" as Owner
+actor "GitHub / LinkedIn" as Ext <<external>>
+actor "Mail app" as Mail <<external>>
+
+rectangle "Personal website" {
+  usecase "Choose language\non first visit (FR-01)" as UC1
+  usecase "Switch language\n(FR-02)" as UC2
+  usecase "Browse sections\n(FR-03..FR-09)" as UC3
+  usecase "Browse photo or\n3D gallery (FR-10)" as UC4
+  usecase "Swipe or use\narrow keys" as UC4a
+  usecase "Control music\n(FR-11)" as UC5
+  usecase "Open project\nrepository (FR-08)" as UC6
+  usecase "Contact Diana\n(FR-12)" as UC7
+  usecase "Send message\nthrough form (FR-13)" as UC7a
+  usecase "Download CV" as UC8
+  usecase "Read privacy\nstatement (FR-14)" as UC9
+  usecase "Edit content and\ntranslations (JSON)" as UC10
+  usecase "Deploy new version" as UC11
+}
+
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Visitor --> UC6
+Visitor --> UC7
+Visitor --> UC8
+Visitor --> UC9
+UC4a .> UC4 : <<extend>>
+UC7a .> UC7 : <<extend>>
+UC6 --> Ext
+UC7 --> Mail
+UC7 --> Ext
+
+Owner --> UC10
+Owner --> UC11
+@enduml

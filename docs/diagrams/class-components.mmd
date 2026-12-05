@@ -1,0 +1,111 @@
+%%{init: {'theme':'neutral'}}%%
+classDiagram
+    direction LR
+
+    class Page {
+        <<HTML file>>
+        +pageId : string
+    }
+    class Layout {
+        <<layout.js>>
+        +renderHeader(pageId)
+        +renderFooter()
+        +toggleMenu()
+    }
+    class LanguageSwitcher {
+        <<UI component>>
+        +codes : kk, ru, en, fr
+        +onSelect(code)
+    }
+    class WelcomeScreen {
+        <<welcome.js>>
+        +show()
+        -cycleGreeting()
+        +choose(code)
+    }
+    class I18nService {
+        <<i18n.js>>
+        -current : LangCode
+        -cache : Map
+        +init()
+        +setLanguage(code)
+        +t(key) string
+    }
+    class SettingsStore {
+        <<settings.js>>
+        +getLang() / setLang(code)
+        +getMusic() / setMusic(state)
+    }
+    class MusicPlayer {
+        <<player.js>>
+        -audio : HTMLAudioElement
+        +play() / pause()
+        +setVolume(0..100)
+        +toggleMute()
+        -restore() / save()
+    }
+    class Gallery {
+        <<gallery.js>>
+        -items : GalleryItem[]
+        -index : number
+        +next() / prev()
+        -onKey(event) / onSwipe(event)
+        -render() shows "3 / 8"
+    }
+    class ContentStore {
+        <<content.js>>
+        +load(name) Promise
+    }
+    class ProjectList {
+        <<projects.js>>
+        +render()
+    }
+    class ContactForm {
+        <<contact.js, optional FR-13>>
+        +validate()
+        +send()
+    }
+
+    class Dictionary {
+        <<i18n/kk|ru|en|fr.json>>
+        +key : text
+    }
+    class GalleryItem {
+        <<content/*.json>>
+        +src
+        +type : image or video
+        +alt : LocalizedText
+        +caption : LocalizedText
+        +credit
+    }
+    class Project {
+        <<content/projects.json>>
+        +title : LocalizedText
+        +description : LocalizedText
+        +stack[]
+        +role
+        +repoUrl : public repos only
+    }
+    class ContactEndpoint {
+        <<contact.php, optional FR-13>>
+        +validate, honeypot, escape
+    }
+
+    Page --> Layout
+    Page --> I18nService
+    Page --> MusicPlayer
+    Layout *-- LanguageSwitcher
+    LanguageSwitcher --> I18nService : setLanguage()
+    WelcomeScreen --> I18nService : setLanguage()
+    I18nService ..> Dictionary : fetch
+    I18nService --> SettingsStore
+    MusicPlayer --> SettingsStore
+    Page --> WelcomeScreen : index.html
+    Page --> Gallery : 3d.html, hobbies.html
+    Page --> ProjectList : projects.html
+    Page --> ContactForm : contact.html
+    Gallery --> ContentStore
+    ProjectList --> ContentStore
+    ContentStore ..> GalleryItem
+    ContentStore ..> Project
+    ContactForm ..> ContactEndpoint : POST

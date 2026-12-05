@@ -1,0 +1,43 @@
+%%{init: {'theme':'neutral'}}%%
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant WS as WelcomeScreen
+    participant I18N as I18nService<br/>(i18n.js)
+    participant ST as localStorage
+    participant SRV as Web server<br/>(/i18n/*.json)
+    participant DOM as Page DOM
+
+    V->>DOM: open the site
+    DOM->>I18N: init()
+    I18N->>ST: getItem("lang")
+    ST-->>I18N: saved code or null
+
+    alt no ?lang in URL and nothing saved (first visit)
+        I18N->>WS: show()
+        loop every 2 s
+            WS->>WS: next greeting: Hello, Сәлем, Привет, Bonjour
+        end
+        V->>WS: click "Қазақша"
+        WS->>I18N: setLanguage("kk")
+        WS->>WS: hide()
+    else ?lang in URL or language saved
+        I18N->>I18N: setLanguage(saved or ?lang), welcome screen skipped
+    end
+
+    Note over I18N,DOM: setLanguage(code), also called by the header switcher on any page
+    alt dictionary already in memory
+        I18N->>I18N: use cached dictionary
+    else not loaded yet
+        I18N->>SRV: GET /i18n/kk.json
+        SRV-->>I18N: 200, JSON in UTF-8
+    end
+    I18N->>DOM: replace text of every [data-i18n], and alt / aria-label of [data-i18n-attr]
+    I18N->>DOM: set html lang, document.title, meta description
+    I18N->>ST: setItem("lang", "kk")
+    I18N->>DOM: add ?lang=kk to internal links, mark active button (aria-pressed)
+    DOM-->>V: same page and scroll position, now in Kazakh
+
+    opt request fails
+        I18N->>DOM: keep current language, show short message
+    end
