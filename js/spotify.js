@@ -1,8 +1,8 @@
 // Music: Diana's Spotify playlist inside a pink iPod (report decision D2, updated).
 // - The iPod is drawn by this module in every [data-ipod] block and in the panel opened by the
 //   "Music" button in the header.
-// - Nothing from Spotify loads until the visitor presses Play on the click wheel. Then the official
-//   Spotify iFrame API is loaded and the player appears on the iPod screen.
+// - Nothing from Spotify loads until the visitor presses Play on the click wheel. Then Spotify's own
+//   player appears on the iPod screen (it also works by itself: play button and track list).
 // - Click wheel: centre and the play/pause button play or pause; the left button goes back to the
 //   start of the song; the right button jumps 15 seconds forward; MENU shows the list of songs.
 //   (Spotify's embed does not let a page switch tracks: songs are chosen on the screen itself.)
@@ -11,8 +11,6 @@
 import { SITE } from './layout.js';
 import { apply, t } from './i18n.js';
 
-const PLAYLIST_URI = 'spotify:playlist:2K6DWdjM3XF2YKMfnjPIhD';
-const API_URL = 'https://open.spotify.com/embed/iframe-api/v1';
 
 // Songs of the playlist, shown when MENU is pressed (titles as on Spotify).
 const SONGS = [
@@ -43,32 +41,6 @@ const ICON = {
   playPause: '<svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 5v14l10-7z"/><rect x="16" y="5" width="3.5" height="14"/><rect x="22" y="5" width="3.5" height="14"/></svg>',
 };
 
-// ---------- Spotify iFrame API (loaded once, only after a click) ----------
-let apiPromise = null;
-
-function loadApi() {
-  if (apiPromise) return apiPromise;
-  apiPromise = new Promise((resolve, reject) => {
-    const timer = window.setTimeout(() => reject(new Error('timeout')), 10000);
-    window.onSpotifyIframeApiReady = (api) => {
-      window.clearTimeout(timer);
-      resolve(api);
-    };
-    const script = document.createElement('script');
-    script.src = API_URL;
-    script.async = true;
-    script.onerror = () => {
-      window.clearTimeout(timer);
-      reject(new Error('blocked'));
-    };
-    document.head.append(script);
-  });
-  apiPromise.catch(() => {
-    apiPromise = null;
-  });
-  return apiPromise;
-}
-
 function el(tag, className, attrs = {}) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -86,7 +58,7 @@ class Ipod {
   constructor(root, { compact = false } = {}) {
     this.root = root;
     this.compact = compact;
-    this.controller = null;
+    this.frame = null;
     this.position = 0;
     this.view = 'off';
     this.build();
@@ -157,10 +129,9 @@ class Ipod {
     this.menuButton.addEventListener('click', () => this.toggleMenu());
     this.playButton.addEventListener('click', () => this.playPause());
     this.centerButton.addEventListener('click', () => this.playPause());
-    this.prevButton.addEventListener('click', () => this.controller && this.controller.seek(0));
-    this.nextButton.addEventListener('click', () => {
-      if (this.controller) this.controller.seek(Math.floor(this.position / 1000) + 15);
-    });
+    this.prevButton.addEventListener('click', () => this.restart());
+    this.nextButton.addEventListener('click', () => this.forward());
+    this.root.ipodInstance = this;
   }
 
   setView(view) {
@@ -173,52 +144,65 @@ class Ipod {
   }
 
   toggleMenu() {
-    if (this.view === 'menu') this.setView(this.controller || this.fallback ? 'player' : 'off');
+    if (this.view === 'menu') this.setView(this.frame ? 'player' : 'off');
     else this.setView('menu');
   }
 
-  async playPause() {
-    if (this.controller) {
+  /** Send a command to the Spotify player inside the screen (the same messages the official iFrame API uses). */
+  send(command, extra = {}) {
+    const frame = this.slot.querySelector('iframe');
+    if (!frame || !frame.contentWindow) return;
+    frame.contentWindow.postMessage({ command, ...extra }, 'https://open.spotify.com');
+  }
+
+  playPause() {
+    if (this.frame) {
       this.setView('player');
-      this.controller.togglePlay();
+      this.send('toggle');
       return;
     }
-    if (this.loading) return;
-    this.loading = true;
-    this.status.textContent = t('music.loading') || '';
+    // First press: put Spotify's normal player on the screen. It works on its own (its play button and
+    // track list), and the wheel sends it commands.
     this.setView('player');
     const height = this.screen.clientHeight || (this.compact ? 152 : 232);
-    try {
-      const api = await loadApi();
-      const target = el('div');
-      this.slot.replaceChildren(target);
-      api.createController(target, { uri: PLAYLIST_URI, width: '100%', height }, (controller) => {
-        this.controller = controller;
-        controller.addListener('playback_update', (event) => {
-          if (event && event.data) this.position = event.data.position || 0;
-        });
-        controller.addListener('ready', () => controller.play());
-        const frame = this.slot.querySelector('iframe');
-        if (frame) frame.title = t('music.frameTitle') || 'Spotify playlist';
-        this.status.textContent = '';
-      });
-    } catch {
-      // The API could not load (blocked or offline): show Spotify's normal player instead.
-      const frame = el('iframe', 'ipod__frame', {
-        src: SITE.spotifyEmbed,
-        allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture',
-        loading: 'lazy',
-        title: t('music.frameTitle') || 'Spotify playlist',
-      });
-      frame.style.height = `${height}px`;
-      this.slot.replaceChildren(frame);
-      this.fallback = true;
+    const frame = el('iframe', 'ipod__frame', {
+      src: `${SITE.spotifyEmbed}&theme=0`,
+      allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture',
+      title: t('music.frameTitle') || 'Spotify playlist',
+    });
+    frame.style.height = `${height}px`;
+    frame.addEventListener('load', () => {
       this.status.textContent = '';
-    } finally {
-      this.loading = false;
-    }
+      // Try to start playing; if the browser does not allow it, the visitor presses play on the screen.
+      window.setTimeout(() => this.send('toggle'), 800);
+    }, { once: true });
+    this.slot.replaceChildren(frame);
+    this.frame = frame;
+    this.status.textContent = t('music.loading') || '';
+  }
+
+  restart() {
+    this.send('seek', { timestamp: 0 });
+  }
+
+  forward() {
+    this.send('seek', { timestamp: Math.floor(this.position / 1000) + 15 });
   }
 }
+
+// Spotify's player reports its position with postMessage; keep it for the "forward" button.
+window.addEventListener('message', (event) => {
+  if (event.origin !== 'https://open.spotify.com' || !event.data) return;
+  const data = event.data;
+  if (data.type === 'playback_update' && data.payload) {
+    document.querySelectorAll('.ipod').forEach((node) => {
+      const ipod = node.parentElement && node.parentElement.ipodInstance;
+      if (ipod && ipod.frame && ipod.frame.contentWindow === event.source) {
+        ipod.position = data.payload.position || 0;
+      }
+    });
+  }
+});
 
 // ---------- Panel opened by the header "Music" button ----------
 let panel = null;
