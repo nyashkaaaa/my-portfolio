@@ -977,18 +977,6 @@
   font-family: var(--font-hand);
 }
 
-.gpa {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-2);
-}
-
-.gpa__value {
-  font-family: var(--font-script);
-  font-size: 1.6rem;
-  line-height: 1;
-}
-
 .counter-badge {
   display: inline-block;
   margin-bottom: var(--space-5);
@@ -1715,3 +1703,12 @@
 .wheel__item--3 { --i: 3; }
 .wheel__item--4 { --i: 4; }
 .wheel__item--5 { --i: 5; }
+
+/* Contrast fixes found by the axe-core test (T11) */
+.acc[open] > summary .acc__kicker {
+  color: var(--ink);
+}
+
+.ipod__btn {
+  color: #a8436f;
+}

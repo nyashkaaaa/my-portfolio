@@ -165,6 +165,9 @@ export async function setLanguage(code, { save = true } = {}) {
     return false;
   }
 
+  // Keep the visitor in the same place: lists re-render on "langchange" and could reset the scroll (AC-04).
+  const scrollY = window.scrollY;
+
   current = next;
   document.documentElement.lang = next;
   apply(document);
@@ -178,5 +181,7 @@ export async function setLanguage(code, { save = true } = {}) {
   }
 
   document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: next } }));
+  window.scrollTo(0, scrollY);
+  window.requestAnimationFrame(() => window.scrollTo(0, scrollY));
   return true;
 }

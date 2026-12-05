@@ -4,3 +4,8 @@ Thumbs.db
 *.MOV
 .env
 ftp-credentials*
+node_modules/
+evidence/
+results.json
+server.log
+package*.json
