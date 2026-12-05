@@ -104,30 +104,6 @@
       ]
     },
     {
-      "id": "2025-summer",
-      "title": {
-        "kk": "Жазғы семестр 2025",
-        "ru": "Летний семестр 2025",
-        "en": "Summer semester 2025",
-        "fr": "Semestre d’été 2025"
-      },
-      "period": {
-        "kk": "1-курс",
-        "ru": "1 курс",
-        "en": "Year 1",
-        "fr": "1re année"
-      },
-      "current": false,
-      "subjects": [
-        {
-          "kk": "Бағдарламалау принциптері II",
-          "ru": "Принципы программирования II",
-          "en": "Programming Principles II",
-          "fr": "Principes de programmation II"
-        }
-      ]
-    },
-    {
       "id": "2025-fall",
       "title": {
         "kk": "Күзгі семестр 2025",

@@ -38,8 +38,15 @@ The contact email is set in `js/layout.js` (the `SITE` object) and as fallback t
 
 ## Music
 
-Music is Diana's Spotify playlist in Spotify's own embedded player (report decision D2, updated).
-Nothing from Spotify loads until the visitor presses "Music" in the header or "Load the player" on the Hobbies page.
+Music is Diana's Spotify playlist shown inside a pink iPod drawn in CSS (js/spotify.js, report decision D2, updated).
+Nothing from Spotify loads until the visitor presses play on the click wheel; then the official Spotify iFrame API
+is loaded. The wheel plays and pauses, goes back to the start of a song, jumps 15 s forward, and MENU lists the songs.
+
+## Intro
+
+On the first page view of each visit, index.html shows a greeting in four languages with language buttons
+(like the Apple setup screen), then a slowly turning wheel of sections with pixel icons (js/welcome.js).
+"Go to the home page" or Esc closes it. The pixel icons and the animated scene are in assets/img/pixel.
 
 ## Run locally
 

@@ -72,6 +72,8 @@
           <div class="panel">
             <p data-i18n="home.about1">I study Information Systems at KBTU: how companies use data and technology, how to analyse and describe a system before it is built, and how to build it with databases, code and the web.</p>
             <p data-i18n="home.about2">Outside university I go to the gym, play the cello and model 3D interiors in 3ds Max. I speak English and Russian and I am learning Kazakh and French, so this site is in all four languages.</p>
+            <p data-i18n="home.about3">At university I have tried many sides of IT: I led a team in an OOP project, wrote the back end of a web application, worked on requirements and databases, and trained machine learning models. You can see all of it in the IS Portfolio.</p>
+            <img class="pixel-scene" src="assets/img/pixel/scene.svg" width="440" height="260" alt="Pixel drawing of me at my laptop" data-i18n-attr="alt:home.pixelAlt">
           </div>
           <figure class="polaroid polaroid--right">
             <button type="button" class="polaroid__open" data-lightbox data-i18n-attr="aria-label:common.enlarge">
@@ -80,7 +82,6 @@
             </button>
             <figcaption>
               <span data-i18n="home.autumnCaption">Autumn evening</span>
-              <span class="polaroid__credit" data-i18n="common.photoMariya">Photo: Mariya Mamedova</span>
             </figcaption>
           </figure>
         </div>
@@ -132,25 +133,15 @@
         </ol>
       </section>
 
-      <section class="section" id="quiz" aria-labelledby="quiz-title">
-        <h2 id="quiz-title" data-i18n="quiz.title">Test me!</h2>
-        <p class="section__intro" data-i18n="quiz.intro">How well do you know me after reading this page? Four quick questions.</p>
-        <div class="quiz" data-quiz>
-          <div class="quiz__band" aria-hidden="true"></div>
-          <div class="quiz__body" data-quiz-body>
-            <p class="note" data-i18n="common.loading">Loading...</p>
-          </div>
-        </div>
-      </section>
-
     </div>
   </main>
 
   <div data-slot="footer"></div>
 
-  <!-- Welcome screen (FR-01): shown by js/welcome.js on the first visit only. -->
+  <!-- Intro (FR-01): greeting and language choice, then a wheel of sections.
+       Shown by js/welcome.js once per visit (browser session). -->
   <div class="welcome" data-welcome role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
-    <div class="welcome__card">
+    <div class="welcome__card" data-welcome-step="lang">
       <h2 class="visually-hidden" id="welcome-title" data-i18n="welcome.title">Choose a language</h2>
       <p class="welcome__greeting" aria-hidden="true" data-welcome-word><span class="welcome__word" lang="en" data-i18n="welcome.hello.en">Hello</span></p>
       <p class="welcome__all" aria-hidden="true" data-i18n="welcome.all">Hello · Сәлем · Привет · Bonjour</p>
@@ -160,6 +151,55 @@
         <li><button type="button" class="btn welcome__btn" data-welcome-lang="en" lang="en" data-i18n="lang.en.native">English</button></li>
         <li><button type="button" class="btn welcome__btn" data-welcome-lang="fr" lang="fr" data-i18n="lang.fr.native">Français</button></li>
       </ul>
+    </div>
+
+    <div class="welcome__card welcome__card--wheel" data-welcome-step="sections" hidden>
+      <h2 class="welcome__title" tabindex="-1" data-i18n="intro.title">Where shall we go?</h2>
+      <div class="wheel" data-wheel>
+        <ul class="wheel__ring">
+          <li class="wheel__item wheel__item--0">
+            <a class="wheel__link" href="#main" data-wheel-link data-name-key="nav.home" data-text-key="home.rowAbout" data-welcome-close>
+              <img src="assets/img/pixel/about.svg" width="48" height="48" alt="">
+              <span data-i18n="nav.home">About</span>
+            </a>
+          </li>
+          <li class="wheel__item wheel__item--1">
+            <a class="wheel__link" href="study.html" data-wheel-link data-name-key="nav.study" data-text-key="home.rowStudy">
+              <img src="assets/img/pixel/study.svg" width="48" height="48" alt="">
+              <span data-i18n="nav.study">Study</span>
+            </a>
+          </li>
+          <li class="wheel__item wheel__item--2">
+            <a class="wheel__link" href="projects.html" data-wheel-link data-name-key="nav.projects" data-text-key="home.rowProjects">
+              <img src="assets/img/pixel/projects.svg" width="48" height="48" alt="">
+              <span data-i18n="nav.projects">IS Portfolio</span>
+            </a>
+          </li>
+          <li class="wheel__item wheel__item--3">
+            <a class="wheel__link" href="3d.html" data-wheel-link data-name-key="nav.works3d" data-text-key="home.rowWorks3d">
+              <img src="assets/img/pixel/works3d.svg" width="48" height="48" alt="">
+              <span data-i18n="nav.works3d">3D Portfolio</span>
+            </a>
+          </li>
+          <li class="wheel__item wheel__item--4">
+            <a class="wheel__link" href="hobbies.html" data-wheel-link data-name-key="nav.hobbies" data-text-key="home.rowHobbies">
+              <img src="assets/img/pixel/hobbies.svg" width="48" height="48" alt="">
+              <span data-i18n="nav.hobbies">Hobbies</span>
+            </a>
+          </li>
+          <li class="wheel__item wheel__item--5">
+            <a class="wheel__link" href="contact.html" data-wheel-link data-name-key="nav.contact" data-text-key="home.rowContact">
+              <img src="assets/img/pixel/contact.svg" width="48" height="48" alt="">
+              <span data-i18n="nav.contact">Contact</span>
+            </a>
+          </li>
+        </ul>
+        <div class="wheel__center" aria-live="polite">
+          <p class="wheel__name" data-wheel-name data-i18n="intro.pick">Pick a section</p>
+          <p class="wheel__text" data-wheel-text data-i18n="intro.hint">The circle stops when you point at it.</p>
+        </div>
+      </div>
+      <button type="button" class="btn btn--small welcome__skip" data-welcome-close data-i18n="intro.skip">Go to the home page</button>
     </div>
   </div>
 </body>

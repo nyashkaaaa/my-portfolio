@@ -1,4 +1,4 @@
-// Small interactive parts: flip card (Home), tabs (Hobbies), quiz (Home), lightbox for photos,
+// Small interactive parts: flip card (Home), tabs (Hobbies), lightbox for photos,
 // "Copy" button for the email (Contact). All texts come from the i18n files.
 
 import { apply, t } from './i18n.js';
@@ -102,101 +102,6 @@ function initLightbox() {
   });
 }
 
-// ---------- Quiz ----------
-// Each question: i18n keys quiz.q<n>, quiz.q<n>.a<k>; "answer" = number of the right option.
-const QUESTIONS = [
-  { id: 'q1', options: 3, answer: 2 },
-  { id: 'q2', options: 3, answer: 1 },
-  { id: 'q3', options: 3, answer: 3 },
-  { id: 'q4', options: 3, answer: 1 },
-];
-
-function initQuiz() {
-  const root = document.querySelector('[data-quiz]');
-  if (!root) return;
-  const body = root.querySelector('[data-quiz-body]');
-  const state = { step: 0, score: 0, picked: null };
-
-  const node = (tag, className, text) => {
-    const el = document.createElement(tag);
-    if (className) el.className = className;
-    if (text !== undefined && text !== null) el.textContent = text;
-    return el;
-  };
-
-  const render = (focusFirst = false) => {
-    if (state.step >= QUESTIONS.length) {
-      const total = QUESTIONS.length;
-      const title = node('p', 'quiz__question', t('quiz.result', { score: state.score, total }));
-      const text = node('p', '', t(state.score >= total - 1 ? 'quiz.resultHigh' : 'quiz.resultLow'));
-      const again = node('button', 'btn btn--choc', t('quiz.again'));
-      again.type = 'button';
-      again.addEventListener('click', () => {
-        Object.assign(state, { step: 0, score: 0, picked: null });
-        render(true);
-      });
-      body.replaceChildren(title, text, again);
-      if (focusFirst) again.focus();
-      return;
-    }
-
-    const q = QUESTIONS[state.step];
-    const step = node('p', 'quiz__step', t('quiz.step', { n: state.step + 1, total: QUESTIONS.length }));
-    const question = node('p', 'quiz__question', t(`quiz.${q.id}`));
-    question.id = 'quiz-question';
-    const list = node('ul', 'quiz__options');
-    list.setAttribute('aria-labelledby', 'quiz-question');
-    for (let k = 1; k <= q.options; k += 1) {
-      const li = node('li');
-      const button = node('button', 'btn quiz__option', t(`quiz.${q.id}.a${k}`));
-      button.type = 'button';
-      if (state.picked !== null) {
-        button.disabled = true;
-        if (k === q.answer) button.dataset.result = 'right';
-        else if (k === state.picked) button.dataset.result = 'wrong';
-      }
-      button.addEventListener('click', () => {
-        state.picked = k;
-        if (k === q.answer) state.score += 1;
-        render();
-        const next = body.querySelector('[data-quiz-next]');
-        if (next) next.focus();
-      });
-      li.append(button);
-      list.append(li);
-    }
-
-    const feedback = node('p', 'quiz__feedback');
-    feedback.setAttribute('role', 'status');
-    const parts = [step, question, list, feedback];
-
-    if (state.picked !== null) {
-      feedback.textContent =
-        state.picked === q.answer
-          ? t('quiz.right')
-          : t('quiz.wrong', { answer: t(`quiz.${q.id}.a${q.answer}`) });
-      const next = node('button', 'btn btn--choc', t(state.step + 1 < QUESTIONS.length ? 'quiz.next' : 'quiz.finish'));
-      next.type = 'button';
-      next.dataset.quizNext = '';
-      next.addEventListener('click', () => {
-        state.step += 1;
-        state.picked = null;
-        render(true);
-      });
-      parts.push(next);
-    }
-
-    body.replaceChildren(...parts);
-    if (focusFirst) {
-      const first = body.querySelector('.quiz__option');
-      if (first) first.focus();
-    }
-  };
-
-  render();
-  document.addEventListener('langchange', () => render());
-}
-
 // ---------- Copy email ----------
 function initCopy() {
   const button = document.querySelector('[data-copy-email]');
@@ -219,7 +124,6 @@ export const UI = {
     initFlip();
     initTabs();
     initLightbox();
-    initQuiz();
     initCopy();
   },
 };

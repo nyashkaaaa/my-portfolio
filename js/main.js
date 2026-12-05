@@ -30,9 +30,10 @@ async function start() {
   Spotify.init();
   UI.init();
 
-  if (firstVisit && page === 'home') {
+  // Intro: greeting + language, then the wheel of sections, once per visit (FR-01).
+  if (page === 'home') {
     const { WelcomeScreen } = await import('./welcome.js');
-    if (WelcomeScreen.init()) WelcomeScreen.show();
+    if (WelcomeScreen.shouldShow() && WelcomeScreen.init()) WelcomeScreen.show();
   }
 
   const pageModule = PAGE_MODULES[page];
