@@ -1238,8 +1238,8 @@
 
 @media (max-width: 767.98px) {
   .profile-card {
-    padding: var(--space-5) var(--space-4) var(--space-4);
-    font-size: 0.95rem;
+    padding: var(--space-5) var(--space-4) var(--space-5);
+    font-size: 0.88rem;
   }
 
   .profile-card h2 {
@@ -1429,13 +1429,17 @@
   }
 
   .wheel__link {
-    width: 4.4rem;
-    font-size: 0.7rem;
+    width: 4.9rem;
+    padding: var(--space-1) 6px;
+    font-size: 0.58rem;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    text-align: center;
   }
 
   .wheel__link img {
-    width: 2rem;
-    height: 2rem;
+    width: 1.8rem;
+    height: 1.8rem;
   }
 
   .wheel__center {
