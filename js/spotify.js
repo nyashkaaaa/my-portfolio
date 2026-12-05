@@ -164,13 +164,11 @@ class Ipod {
     // First press: put Spotify's normal player on the screen. It works on its own (its play button and
     // track list), and the wheel sends it commands.
     this.setView('player');
-    const height = this.screen.clientHeight || (this.compact ? 152 : 232);
     const frame = el('iframe', 'ipod__frame', {
       src: `${SITE.spotifyEmbed}&theme=0`,
       allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture',
-      title: t('music.frameTitle') || 'Spotify playlist',
+      title: t('music.frameTitle'),
     });
-    frame.style.height = `${height}px`;
     frame.addEventListener('load', () => {
       this.status.textContent = '';
       // Try to start playing; if the browser does not allow it, the visitor presses play on the screen.

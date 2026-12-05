@@ -20,7 +20,6 @@ export const PAGES = [
 
 /**
  * Contact data and file paths, in one place (not translated text).
- * TODO before deploying: replace every CHANGE-ME value.
  */
 export const SITE = {
   email: 'd_dzhadrinova@kbtu.kz',
